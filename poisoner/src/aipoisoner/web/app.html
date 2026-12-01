@@ -23,6 +23,7 @@
   #drop:hover,#drop.over,#drop:focus-within{border-color:var(--gold);color:var(--ink)}
   #drop b{color:var(--ink);font-weight:500}
   #drop input{position:absolute;opacity:0;width:1px;height:1px}
+  .more{margin-top:14px}.more summary{cursor:pointer;color:var(--mute);font:12px ui-monospace,monospace;letter-spacing:.06em}.more summary:hover{color:var(--gold)}
   .samples{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
   .samples button{font:12px/1.2 ui-monospace,monospace;background:none;border:1px solid var(--faint);color:var(--ink);border-radius:999px;padding:6px 10px;cursor:pointer}
   .samples button:hover{border-color:var(--gold)}
@@ -76,6 +77,15 @@
   .q:hover{border-color:var(--gold)}.q .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
   .q .e{font-size:11px;color:var(--mute);white-space:nowrap}.q .r{font-weight:700;width:1.2em;text-align:center}
   .r.ok{color:var(--green)}.r.near{color:var(--amber)}.r.bad{color:var(--red)}
+  .qres{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:16px}
+  .rc{border:1px solid var(--faint);border-radius:12px;overflow:hidden;background:var(--bg);cursor:pointer;display:flex;flex-direction:column}
+  .rc:hover{border-color:var(--gold)}
+  .rc .th{height:150px;background:#000;display:flex;align-items:center;justify-content:center;position:relative}
+  .rc .th img,.rc .th video{width:100%;height:100%;object-fit:contain;display:block}
+  .rc .th .ico{font-size:38px;color:var(--mute)}
+  .rc .mk{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:rgba(14,13,12,.85);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .rc .bd{padding:9px 11px;font-size:12px;line-height:1.4}.rc .bd b{display:block;font-size:13px;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rc .bd .sub{display:block}
   .star{cursor:pointer;color:var(--mute);background:none;border:0;padding:0 2px;font-size:15px;line-height:1}.star.on{color:var(--gold)}
   .samples .chip{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--faint);border-radius:999px;padding:0 4px 0 0}
   .samples .chip button.name{border:0}
@@ -110,13 +120,14 @@
       <label id="drop"><input type="file" id="file" accept="image/*,audio/*,video/*">
         <span><b>Choose a file</b> or drop one here<br><small>A picture, a voice recording, a song, or a video</small></span></label>
       <div id="quick" hidden>
-        <div class="row" style="margin-top:14px"><h2 style="margin:0">★ Quick test</h2>
+        <div class="row" style="margin-top:14px"><h2 style="margin:0">★ Short demo</h2>
           <button class="go" id="qrun" type="button" style="margin:0;padding:7px 14px">Run all</button>
           <span class="sub" id="qstatus"></span></div>
-        <p class="sub" style="margin-top:4px">Your starred demo files, with what each should show. Click one to play and check it, or run them all. Star any file below with ☆.</p>
+        <p class="sub" style="margin-top:4px">Five files that cover pictures, speech and music, with what each should show. Click one to play and check it, or press Run all. The rest of the demo files are below, and you can star any of them with ☆.</p>
         <div id="qlist" class="qlist"></div>
+        <div id="qres" class="qres" hidden></div>
       </div>
-      <div class="samples" id="samples" hidden></div>
+      <details class="more" id="more" hidden><summary id="moresum">More demo files</summary><div class="samples" id="samples"></div></details>
     </div>
     <div class="card media" id="media" hidden></div>
     <div class="card" id="busy" hidden><div class="busy"><span class="spin"></span><span id="busytext">Checking…</span></div></div>
@@ -225,13 +236,13 @@ function judge(name, j) {
   if (e.want === 'ai') return { cls: got === 'ai' ? 'ok' : got === 'unsure' ? 'near' : 'bad', mark: got === 'ai' ? '✓' : got === 'unsure' ? '~' : '✗', got };
   return { cls: got === 'ai' ? 'bad' : 'ok', mark: got === 'ai' ? '✗' : '✓', got };
 }
-const DEFAULT_STARS = ['AI voice (Kokoro)', 'Real voice', 'AI part at', 'ai_01.jpg', 'ai_02.png', 'real_01.jpg', 'real_03.jpg',
-                       'AI song 1', 'AI song 3', 'Real song 2', 'c4a_ai_image.mp4'];
+// The short demo: one AI and one real picture, the spliced speech, one AI and one real song.
+const DEFAULT_STARS = ['Images/AI/ai_01.jpg', 'Images/Real/real_01.jpg', 'AI part at', 'AI song 1', 'Real song 2'];
 function loadStars() {
-  try { const v = JSON.parse(localStorage.getItem('sentinel-stars')); if (Array.isArray(v)) return new Set(v); } catch { /* none yet */ }
+  try { const v = JSON.parse(localStorage.getItem('sentinel-stars-v2')); if (Array.isArray(v)) return new Set(v); } catch { /* none yet */ }
   return null;
 }
-function saveStars(set) { try { localStorage.setItem('sentinel-stars', JSON.stringify([...set])); } catch { /* private window */ } }
+function saveStars(set) { try { localStorage.setItem('sentinel-stars-v2', JSON.stringify([...set])); } catch { /* private window */ } }
 let stars = new Set();
 
 function openSample(s) {
@@ -256,8 +267,28 @@ function drawQuick() {
   }
 }
 
+// One card per checked file: the picture (or video frame, or an icon for sound), the verdict and what was expected.
+function addResultCard(s, j, v) {
+  const base = s.name.split('/').pop(), k = kindOf(base), e = expectOf(s.name), src = `/api/samples/${s.id}/file`;
+  const th = k === 'image' ? `<img src="${src}" alt="${esc(base)}" loading="lazy">`
+    : k === 'video' ? `<video src="${src}#t=0.5" preload="metadata" muted playsinline></video>`
+    : `<span class="ico">${/music|song|suno|udio/i.test(s.name) ? '♪' : '🎙'}</span>`;
+  const verdict = v.got === 'partly' ? 'Parts sound AI' : ({ ai: 'AI', unsure: 'Unsure', human: 'Human' }[v.got] ?? 'No result');
+  const detail = j.kind === 'image' ? j.headline : j.kind === 'video' ? (j.frames ? j.frames.headline : 'Silent, blank video')
+    : (/music|song|suno|udio/i.test(s.name) && j.music ? j.music.headline : j.voice ? j.voice.headline : '');
+  const c = document.createElement('div');
+  c.className = 'rc'; c.title = 'Click to open and play ' + s.name;
+  c.innerHTML = `<div class="th">${th}<span class="mk r ${v.cls}">${v.mark}</span></div>
+    <div class="bd"><b>${esc(base)}</b><span class="verdict v-${v.got === 'partly' ? 'unsure' : (v.got ?? 'none')}" style="padding:2px 9px"><i></i>${esc(verdict)}</span>
+    <span class="sub">${esc(detail)}</span><span class="sub">${e ? 'expected: ' + esc(e.text) : ''}</span></div>`;
+  c.onclick = () => { $('t-check').click(); openSample(s); window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); };
+  $('qres').append(c);
+  $('qres').hidden = false;
+}
+
 $('qrun').onclick = async () => {
   if (busy) return;
+  $('qres').innerHTML = ''; $('qres').hidden = true;
   const picked = sampleList.filter(s => stars.has(s.name));
   let ok = 0, near = 0, bad = 0, n = 0;
   $('qrun').disabled = true;
@@ -270,6 +301,7 @@ $('qrun').onclick = async () => {
       if (!r.ok) throw new Error(j.detail);
       const v = judge(s.name, j);
       mark.textContent = v.mark; mark.className = 'r ' + v.cls; mark.title = 'Result: ' + (v.got ?? 'none');
+      addResultCard(s, j, v);
       if (v.cls === 'ok') ok++; else if (v.cls === 'near') near++; else if (v.cls === 'bad') bad++;
     } catch (e) { mark.textContent = '✗'; mark.className = 'r bad'; mark.title = String(e.message || e); bad++; }
   }
@@ -293,7 +325,7 @@ async function samples() {
       const base = s.name.split('/').pop();
       const star = document.createElement('button');
       star.type = 'button'; star.className = 'star' + (stars.has(s.name) ? ' on' : ''); star.textContent = stars.has(s.name) ? '★' : '☆';
-      star.title = 'Add to or remove from Quick test'; star.setAttribute('aria-label', 'Star ' + base);
+      star.title = 'Add to or remove from the short demo'; star.setAttribute('aria-label', 'Star ' + base);
       star.onclick = () => {
         if (stars.has(s.name)) stars.delete(s.name); else stars.add(s.name);
         saveStars(stars); star.className = 'star' + (stars.has(s.name) ? ' on' : ''); star.textContent = stars.has(s.name) ? '★' : '☆'; drawQuick();
@@ -305,7 +337,8 @@ async function samples() {
       box.append(chip);
     }
   }
-  box.hidden = false;
+  $('moresum').textContent = `More demo files (${sampleList.length})`;
+  $('more').hidden = false;
   // demo recordings for the simulated live listening
   const sel = $('simfile');
   sel.innerHTML = '';
