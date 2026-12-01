@@ -315,7 +315,10 @@ async function samples() {
   drawQuick();
   const box = $('samples');
   const groups = {};
-  for (const s of sampleList) (groups[s.name.split('/').slice(0, -1).join(' / ') || 'samples'] ??= []).push(s);
+  // Only the short demo and a few extras are listed. A folder with none of them (your own files) lists its first 12.
+  let shown = sampleList.filter(s => s.demo || s.extra);
+  if (!shown.length) shown = sampleList.slice(0, 12);
+  for (const s of shown) (groups[s.name.split('/').slice(0, -1).join(' / ') || 'samples'] ??= []).push(s);
   box.innerHTML = '';
   for (const [g, items] of Object.entries(groups)) {
     const h = document.createElement('h3'); h.textContent = 'Demo files · ' + g; box.append(h);
@@ -336,7 +339,7 @@ async function samples() {
       box.append(chip);
     }
   }
-  $('moresum').textContent = `More demo files (${sampleList.length})`;
+  $('moresum').textContent = `More examples (${shown.length - shown.filter(s => s.demo).length})`;
   $('more').hidden = false;
   // demo recordings for the simulated live listening
   const sel = $('simfile');

@@ -192,8 +192,15 @@ def create_app(protector: Protector | None = None, token: str | None = None,
     # The short demo: one AI and one real picture, the spliced speech, one AI and one real song.
     demo_keys = ("Images/AI/ai_01.jpg", "Images/Real/real_01.jpg", "AI part at", "AI song 1", "Real song 2")
 
+    # A few more to try beyond the five. The rest of a big folder stays out of the list.
+    extra_keys = ("Images/AI/ai_02.png", "Images/Real/real_03.jpg", "AI voice (Kokoro)", "Real voice",
+                  "AI song 3", "c4a_ai_image.mp4")
+
     def is_demo(name: str) -> bool:
         return any(k in name for k in demo_keys)
+
+    def is_extra(name: str) -> bool:
+        return any(k in name for k in extra_keys)
 
     # Results for demo files are kept (in memory and in the user's cache folder), so clicking a file shows
     # its result at once instead of running the model again. A file that changes, or a new version of the
@@ -237,7 +244,7 @@ def create_app(protector: Protector | None = None, token: str | None = None,
 
     @app.get("/api/samples")
     def list_samples():
-        return [{"id": i, "name": n, "size": p.stat().st_size, "demo": is_demo(n)} for i, (n, p) in enumerate(sample_entries())]
+        return [{"id": i, "name": n, "size": p.stat().st_size, "demo": is_demo(n), "extra": is_extra(n)} for i, (n, p) in enumerate(sample_entries())]
 
     @app.get("/api/samples/{i}/file")
     def sample_file(i: int):
