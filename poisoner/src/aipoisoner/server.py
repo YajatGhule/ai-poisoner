@@ -301,6 +301,25 @@ def create_app(protector: Protector | None = None, token: str | None = None,
         page = GALLERY.replace("{{CELLS}}", cells)
         return Response(page, media_type="text/html", headers={"Cache-Control": "no-cache"})
 
+    # A ready-made example for the Protect tab: a real photo protected in advance (Standard, Cloak), so a visitor
+    # sees a full result at once instead of waiting a minute or two for a run.
+    example = WEB / "example"
+
+    @app.get("/api/example/protect")
+    def example_info():
+        try:
+            return json.loads((example / "result.json").read_text())
+        except (OSError, ValueError) as e:
+            raise HTTPException(404, "No example is installed.") from e
+
+    @app.get("/api/example/{part}")
+    def example_file(part: str):
+        files = {"original": ("original.jpg", "image/jpeg"), "protected": ("protected.png", "image/png"),
+                 "preview": ("preview.png", "image/png")}
+        if part not in files or not (example / files[part][0]).is_file():
+            raise HTTPException(404, "No such example file.")
+        return FileResponse(example / files[part][0], media_type=files[part][1])
+
     @app.get("/", include_in_schema=False)
     def index():
         return FileResponse(WEB / "app.html", headers={"Cache-Control": "no-cache"})

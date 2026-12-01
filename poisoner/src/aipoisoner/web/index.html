@@ -53,6 +53,9 @@
   details p{margin-top:8px;max-width:68ch}
   summary{cursor:pointer;color:var(--ink)}
   @media (max-width:520px){.pair{grid-template-columns:1fr}h1{font-size:32px}}
+  .example{display:flex;align-items:center;gap:14px;margin:16px 0 4px;padding:12px 14px;border:1px solid var(--faint);border-radius:12px}
+  .example img{border-radius:8px;object-fit:cover;flex:none}.example span{flex:1;font-size:14px;color:var(--mute)}.example b{color:var(--ink)}
+  .note{font-size:13px;color:var(--mute);margin:12px 0 0}
 </style></head>
 <body><main>
   <div class="k">SENTINEL · Protect</div>
@@ -63,6 +66,11 @@
   <form class="card" id="form">
     <label id="drop"><input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/tiff">
       <span id="droptext"><b>Choose an image</b> or drop one here<br><small>PNG, JPEG or WebP, up to 30 MB</small></span></label>
+    <div class="example" id="example" hidden>
+      <img id="exthumb" alt="" width="84" height="56">
+      <span><b>Not sure yet? See an example.</b><br>A real photo, already protected, so you see the result at once.</span>
+      <button class="ghost" id="exgo" type="button">See the example</button>
+    </div>
     <div class="opts">
       <fieldset><legend>Strength</legend>
         <div class="seg" id="strength">
@@ -99,6 +107,7 @@
     </div>
     <figure style="margin-top:14px"><img id="view" alt="Left: the original as the AI encoder rebuilds it. Right: the protected image as the AI encoder rebuilds it.">
       <figcaption>What the AI encoder rebuilds: original on the left, protected on the right.</figcaption></figure>
+    <p class="note" id="exnote" hidden></p>
     <table id="numbers"></table>
     <div class="row" style="margin-top:16px"><a class="dl" id="save">Download protected image</a><button class="ghost" id="again" type="button">Protect another</button></div>
     <details><summary>What do these numbers mean, and what is not proven?</summary>
@@ -189,6 +198,10 @@ async function show(j) {
   $('view').src = await blobUrl(`/jobs/${job}/preview`);
   $('save').href = $('after').src;
   $('save').download = file.name.replace(/\.[^.]+$/, '') + '_protected.' + (j.format === 'jpeg' ? 'jpg' : j.format);
+  numbers(j); finish();
+}
+function finish() { $('work').hidden = true; $('done').hidden = false; }
+function numbers(j) {
   const m = j.metrics, rows = [
     ['How similar it looks <small>PSNR; above about 35 dB is hard to notice</small>', m.psnr_db + ' dB'],
     ['Structure kept <small>SSIM; 1.00 is identical</small>', m.ssim.toFixed(3)],
@@ -199,10 +212,27 @@ async function show(j) {
     ['Shift left after halving the size', m.shift_after_half_size.toFixed(2)],
     ['Time taken', fmt(Math.round(j.seconds))]];
   $('numbers').innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
-  $('work').hidden = true; $('done').hidden = false;
 }
+// The ready-made example: shown at once, with a note that it was prepared in advance.
+async function showExample() {
+  fail('');
+  try {
+    const r = await api('/example/protect'); const j = await r.json();
+    if (!r.ok) throw new Error(j.detail);
+    urls.forEach(URL.revokeObjectURL); urls = [];
+    $('before').src = await blobUrl('/example/original');
+    $('after').src = await blobUrl('/example/protected');
+    $('view').src = await blobUrl('/example/preview');
+    $('save').href = $('after').src; $('save').download = 'example_protected.png';
+    $('exnote').textContent = `Prepared in advance: ${j.strength} strength, ${j.mode} method. ${j.credit} Press "Protect another" to run your own image.`;
+    $('exnote').hidden = false;
+    numbers(j); $('form').hidden = true; finish();
+  } catch (err) { fail(err.message || 'The example could not be loaded.'); }
+}
+$('exgo').onclick = showExample;
+api('/example/protect').then(r => { if (r.ok) { $('example').hidden = false; api('/example/original').then(x => x.blob()).then(b => { $('exthumb').src = URL.createObjectURL(b); }); } }).catch(() => {});
 function reset(msg) {
-  clearTimeout(timer); job = null; fail(msg || '');
+  clearTimeout(timer); job = null; fail(msg || ''); $('exnote').hidden = true;
   $('work').hidden = true; $('done').hidden = true; $('form').hidden = false;
   $('fill').style.width = 0; $('go').disabled = !file;
 }
