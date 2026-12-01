@@ -97,11 +97,12 @@
   <div class="lab">04<span>Where it fails</span></div>
   <div class="body">
     <h2>What did not work</h2>
+    <p>Every test file and its result is in the <a href="https://github.com/YajatGhule/ai-poisoner/blob/sentinel-demo/docs/TEST_LOG.md">test log</a>. The sets are small, so read these as what happened on these files.</p>
     <div class="fails">
-      <div><b>A real photo called AI</b><p>A photograph of a boat rescue scored 95% AI on the phone. A verdict must never be used alone to accuse someone.</p></div>
-      <div><b>Voice engines it has not met</b><p>Only 31% of clips from an unseen engine (Meta MMS) were caught. The first voice model also learned a shortcut, the perfect silence in AI speech, so we retrained it.</p></div>
+      <div><b>A real photo called AI</b><p>Of our 5 real test photos, 1 was called AI: a photo of the author's own cat. A photograph of a boat rescue was also called AI on the phone. A verdict must never be used alone to accuse someone.</p></div>
+      <div><b>Voice engines it has not met</b><p>Only 9 of 29 clips from an unseen engine (Meta MMS) were caught. The first voice model also learned a shortcut, the perfect silence in AI speech, so we retrained it.</p></div>
       <div><b>The shield is modest</b><p>It was measured at the encoder only. No image generator was trained on protected pictures because we had no GPU, so the effect on real style copying is not proven. Cleaning, heavy compression or blurring may weaken it.</p></div>
-      <div><b>Image detection is a hint</b><p>In a small test of 20 AI and 16 real pictures the AUC was 0.87. An AI illustration was labelled Human.</p></div>
+      <div><b>Image detection is a hint</b><p>In a small test of 20 AI and 16 real pictures the AUC was 0.87. Across our 9 demo test images, 6 got the right confident answer, 2 were Unsure and 1 was wrong. An AI illustration was labelled Human.</p></div>
     </div>
   </div>
 </section>
@@ -153,14 +154,14 @@
 <script>
 const $=s=>document.querySelector(s);
 const S=[
- {n:'AI_01.jpg',k:'image',s:99,f:'AI_01.JPG, 960 x 640',m:'Model score 99%. A picture from an image generator.'},
- {n:'real_01.jpg',k:'image',s:36,f:'REAL_01.JPG, 960 x 640',m:'Score 36%, so likely not AI. For images this is a hint and not proof.'},
- {n:'Speech with an AI part',k:'voice',s:16,u:1,f:'SPEECH.WAV, 1:58',m:'16% of 58 windows sound AI, at 0:58 to 1:24. The overall verdict is Unsure, and the stretch is found.'},
- {n:'Suno track',k:'music',s:95,f:'TRACK.MP3',m:'95% AI. The music model calls AI at 0.80 or more.'},
- {n:'Public-domain track',k:'music',s:58,f:'PD_TRACK.MP3',m:'58% AI. The evidence is weak, so it says Unsure instead of guessing.'}];
+ {n:'AI_01.jpg',k:'image',s:99,f:'AI_01.JPG, 960 x 640',m:'A picture from an image generator. Of our 4 AI test images, 3 were called AI and 1 Unsure.'},
+ {n:'real_01.jpg',k:'image',s:36,f:'REAL_01.JPG, 960 x 640',m:'Likely not AI. Of our 5 real test photos, 3 were called Human, 1 Unsure and 1 wrongly AI (our own cat photo). For images this is a hint and not proof.'},
+ {n:'Speech with an AI part',k:'voice',s:16,u:1,f:'SPEECH.WAV, 1:58',m:'9 of 58 windows sound AI, at 0:58 to 1:24. The overall verdict is Unsure, and the stretch is found.'},
+ {n:'Suno track',k:'music',s:95,f:'TRACK.MP3',m:'Called AI. All 3 of our AI test songs (2 Suno, 1 Udio) were called AI.'},
+ {n:'Public-domain track',k:'music',s:58,f:'PD_TRACK.MP3',m:'Unsure. The evidence is weak, so it says Unsure instead of guessing. Of our 2 real test songs, 1 was called Human and 1 Unsure.'}];
 S.forEach((x,i)=>{const li=document.createElement('li'),b=document.createElement('button'),sp=document.createElement('span');
  b.type='button';b.dataset.i=i;b.append(x.n);sp.textContent=x.k;b.append(sp);li.append(b);$('#list').append(li)});
-function label(x){return x.u?'Parts sound AI':x.s>=80?`Likely AI-generated (${x.s}% AI)`:x.s>=40?`Unsure (${x.s}% AI)`:`Likely not AI (${x.s}% AI)`}
+function label(x){return x.u?'Parts sound AI':x.s>=80?'Likely AI-generated':x.s>=40?'Unsure':'Likely not AI'}
 function show(i){document.querySelectorAll('#list button').forEach((b,j)=>b.classList.toggle('on',i===j));const x=S[i];
  $('#f').textContent=x.f;$('#v').textContent=label(x);$('#n').textContent=x.m;$('#ptr').style.left=x.s+'%'}
 document.querySelectorAll('#list button').forEach(b=>b.onclick=()=>show(+b.dataset.i));show(0);

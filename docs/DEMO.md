@@ -25,7 +25,7 @@ desktop models into `~/.cache/sentinel/models`.
 ## Five-minute running order
 
 1. **Open SENTINEL** from the app menu. The status line should read *all detectors ready offline*.
-2. **Image:** click demo file `ai_01.jpg` → *Likely AI-generated (99%)*. Then `real_01.jpg` → *Likely not AI*.
+2. **Image:** click demo file `ai_01.jpg` → *Likely AI-generated*. Then `real_01.jpg` → *Likely not AI*. (Across the 9 test images, 3 of the 4 AI images were called AI and 3 of the 5 real ones Human. See [TEST_LOG.md](TEST_LOG.md).)
 3. **Spliced voice:** click `long_speech.m4a` (Voice group). *Parts sound AI*, stretch **0:58–1:24**, red bars on the
    timeline exactly where the cloned voice was spliced in. Play from 0:55 to let the jury hear the change.
 4. **Music:** click a `..._suno_...mp3` → *Likely AI-generated (≈95%)*; then `EAR022.mp3` → *Likely human-made*.

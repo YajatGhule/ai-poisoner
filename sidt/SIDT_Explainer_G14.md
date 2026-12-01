@@ -204,7 +204,7 @@ Like a painting made by a robot arm. Where: this is the thing our detector looks
 
 **Accuracy.** The share of answers that were right.
 
-**False positive (false alarm).** A real thing wrongly called AI. Where: the real boat rescue photo called AI at 95%.
+**False positive (false alarm).** A real thing wrongly called AI. Where: the real boat rescue photo called AI, and our own cat photo called AI.
 
 **Catch rate (recall).** The share of AI items we caught. Where: the voice model caught 31% of clips from an engine it had never seen.
 
@@ -294,12 +294,12 @@ Be honest. The report says the image side is a hint, not proof.
 
 **What it can do.**
 - Run fully on the phone or in the browser.
-- Catch obvious AI pictures. On the phone one AI image scored 98%, and in the overlay test an AI image was caught at 99%.
+- Catch obvious AI pictures. Of our 4 AI test images, 3 were called AI and 1 Unsure, and none were called Human.
 - Say a real photo is "likely not AI" (36% in the file test).
 - Read C2PA and IPTC tags first. If the file says AI, it is AI with certainty, with no guess.
 
 **What it cannot do or gets wrong.**
-- A real photo of a boat rescue was labelled AI at 95%.
+- A real photo of a boat rescue was labelled AI on the phone. Of our 5 real test photos, 3 were called Human, 1 Unsure and 1 wrongly AI (our own cat photo).
 - An AI illustration was labelled Human.
 - In the extension's small test (20 AI and 16 real pictures) the AUC was 0.87. At the default setting it caught about half the AI images and wrongly flagged about 1 in 16 real photos.
 - The phone only sees a shrunken cropped screenshot, which pushes real photos toward "AI". So the phone says AI only at 95% or more, and in a simulation on our 36-image test set it flagged 0% of real photos and caught about 45% of AI images.
@@ -331,7 +331,7 @@ Be honest. The report says the image side is a hint, not proof.
 **What it is.** The SONICS SpecTTTra model. It scores 5 second windows of a song, and the app calls a song AI at 0.80 or more. It is 35 MB.
 
 **What it can do.**
-- Score a Suno track at 95% AI in our test.
+- Call all 3 AI songs in our test (2 Suno, 1 Udio) AI.
 - Say Unsure (58% AI) for a real public-domain track, instead of forcing a wrong answer.
 - In a small check of 15 real and 39 AI songs, no real song scored above 0.65.
 - Work on files, and through the microphone with the Music check.
@@ -421,7 +421,7 @@ The 25 papers showed that most detectors check only one kind of media, lose accu
 It depends on the model. The image side is a hint. In our small test the AUC was 0.87. The voice model had an AUC of 0.99 on clean audio, but caught only 31% of an engine it had never seen. We never claim it is proof.
 
 **Q7. What is the worst failure you found?**
-A real photograph of a boat rescue was called AI at 95% on the phone. That is why the report says a verdict must never be used alone to accuse someone.
+A real photograph of a boat rescue was called AI on the phone, and so was our own cat photo. That is why the report says a verdict must never be used alone to accuse someone.
 
 **Q8. What does "Unsure" do for you?**
 It stops the tool from forcing a yes or no when the evidence is weak. For example a real track got Unsure (58% AI). A wrong confident answer is worse than an honest "I do not know".
@@ -457,8 +457,8 @@ Test the poisoner against a real image generator on a GPU, add more voice engine
 | Number | What it means |
 |---|---|
 | 25 papers | Peer-reviewed studies we surveyed, from 2021 to 2026 |
-| 98% and 95% | AI image score and Suno song score on the phone |
-| 95% | A real boat rescue photo wrongly labelled AI. Our worst failure |
+| 3 of 4 and 3 of 3 | AI images and AI songs called AI in our test files |
+| 1 of 5 | Real test photos wrongly called AI (our cat photo). A boat rescue photo was also called AI on the phone. Our worst failure |
 | 0.87 | AUC of the image detector in the extension's small test |
 | 0.99 and 31% | Voice model AUC on clean audio, and its catch rate on an engine it had never seen |
 | 15% of 58 windows | The AI stretch found in the 2 minute speech, at 0:58 to 1:24 |
