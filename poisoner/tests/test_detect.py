@@ -99,3 +99,16 @@ def test_check_endpoint(protector, tmp_path):
 def test_model_dir_env(monkeypatch, tmp_path):
     monkeypatch.setenv("SENTINEL_MODELS", str(tmp_path))
     assert detect.model_dir() == tmp_path
+
+
+def test_sample_results_are_kept(protector, tmp_path):
+    """A demo file is only run through the model once; clicking it again shows the kept result."""
+    (tmp_path / "ai_01.jpg").write_bytes(picture())
+    with TestClient(create_app(protector, detector=FakeDetector(), samples=tmp_path)) as c:
+        first = c.post("/api/samples/0/check").json()
+        again = c.post("/api/samples/0/check").json()
+        assert not first.get("cached") and again["cached"] is True
+        assert c.post("/api/samples/0/check?fresh=true").json().get("cached") is None
+    # a new app on the same cache folder starts with the kept result
+    with TestClient(create_app(protector, detector=FakeDetector(), samples=tmp_path)) as c:
+        assert c.post("/api/samples/0/check").json()["cached"] is True

@@ -70,7 +70,7 @@ def cmd_app(args) -> int:
     if not running:
         samples = [Path(s).expanduser() for s in args.samples.split(os.pathsep) if s] if args.samples else None
         detector = Detector()
-        app = create_app(_protector(args), detector=detector, samples=samples)
+        app = create_app(_protector(args), detector=detector, samples=samples, precompute=True)
         server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=args.port, log_level="warning"))
         threading.Thread(target=server.run, daemon=True).start()
 
@@ -95,9 +95,16 @@ def cmd_app(args) -> int:
         # A separate profile makes the window its own process, so closing it also stops the server.
         profile = Path(os.environ.get("XDG_CACHE_HOME") or os.environ.get("LOCALAPPDATA") or Path.home() / ".cache") \
             / "sentinel" / "window"
+        started = time.monotonic()
         subprocess.run([browser, f"--app={url}", f"--user-data-dir={profile}", "--no-first-run",
                         "--no-default-browser-check", "--disable-background-mode", "--window-size=1100,900"],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if server and time.monotonic() - started < 5:
+            # The window handed itself to a browser that was already running and returned at once. It is not
+            # closed, so keep the server up; run the launcher again to open another window.
+            print("The window is open in another browser process. Press Ctrl+C to stop.")
+            with contextlib.suppress(KeyboardInterrupt):
+                threading.Event().wait()
     else:
         webbrowser.open(url)
         if server:
@@ -106,6 +113,8 @@ def cmd_app(args) -> int:
                 threading.Event().wait()
     if server:
         server.should_exit = True
+        sys.stdout.flush()
+        os._exit(0)   # end now, even if a background check is still inside the model runtime
     return 0
 
 

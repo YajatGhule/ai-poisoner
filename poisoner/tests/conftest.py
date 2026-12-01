@@ -44,3 +44,9 @@ def protector():
 @pytest.fixture
 def png():
     return picture()
+
+
+@pytest.fixture(autouse=True)
+def private_cache(tmp_path, monkeypatch):
+    """Keep the saved demo results of the real app out of the tests, and the tests out of them."""
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "cache"))

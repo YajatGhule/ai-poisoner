@@ -8,6 +8,9 @@ network (for the phone app) and then every API call needs the access token.
 from __future__ import annotations
 
 import hmac
+import json
+import os
+import threading
 
 import numpy as np
 import html
@@ -53,7 +56,8 @@ Right-click a picture and choose <i>Protect this image with SENTINEL</i> to try 
 
 
 def create_app(protector: Protector | None = None, token: str | None = None,
-               detector: Detector | None = None, samples: Path | list[Path] | None = None) -> FastAPI:
+               detector: Detector | None = None, samples: Path | list[Path] | None = None,
+               precompute: bool = False) -> FastAPI:
     protector = protector or Protector()
     detector = detector or Detector()
     jobs = JobManager(protector)
@@ -185,19 +189,65 @@ def create_app(protector: Protector | None = None, token: str | None = None,
             raise HTTPException(404, "No such sample.")
         return files[i]
 
+    # The short demo: one AI and one real picture, the spliced speech, one AI and one real song.
+    demo_keys = ("Images/AI/ai_01.jpg", "Images/Real/real_01.jpg", "AI part at", "AI song 1", "Real song 2")
+
+    def is_demo(name: str) -> bool:
+        return any(k in name for k in demo_keys)
+
+    # Results for demo files are kept (in memory and in the user's cache folder), so clicking a file shows
+    # its result at once instead of running the model again. A file that changes, or a new version of the
+    # app, gets a fresh run.
+    cache_file = Path(os.environ.get("XDG_CACHE_HOME") or os.environ.get("LOCALAPPDATA") or Path.home() / ".cache") \
+        / "sentinel" / "sample-results.json"
+    lock = threading.Lock()
+    try:
+        results: dict = json.loads(cache_file.read_text())
+    except (OSError, ValueError):
+        results = {}
+
+    def cache_key(p: Path) -> str:
+        st = p.stat()
+        return f"{__version__}|{p}|{st.st_size}|{st.st_mtime_ns}"
+
+    def checked(p: Path, fresh: bool = False) -> dict:
+        key = cache_key(p)
+        with lock:
+            if not fresh and key in results:
+                return {**results[key], "cached": True}
+        out = detector.check_path(str(p))
+        with lock:
+            results[key] = out
+            try:
+                cache_file.parent.mkdir(parents=True, exist_ok=True)
+                cache_file.write_text(json.dumps(results))
+            except (OSError, TypeError, ValueError):
+                pass   # the cache is a convenience; the result is still returned
+        return out
+
+    if precompute:
+        def prepare():   # in the background, so the first click in a demo is already answered
+            for n, p in sample_entries():
+                if is_demo(n):
+                    try:
+                        checked(p)
+                    except Exception:   # noqa: BLE001 - shown when the file is checked by hand
+                        pass
+        threading.Thread(target=prepare, daemon=True).start()
+
     @app.get("/api/samples")
     def list_samples():
-        return [{"id": i, "name": n, "size": p.stat().st_size} for i, (n, p) in enumerate(sample_entries())]
+        return [{"id": i, "name": n, "size": p.stat().st_size, "demo": is_demo(n)} for i, (n, p) in enumerate(sample_entries())]
 
     @app.get("/api/samples/{i}/file")
     def sample_file(i: int):
         return FileResponse(sample(i))
 
     @app.post("/api/samples/{i}/check")
-    async def check_sample(i: int):
+    async def check_sample(i: int, fresh: bool = False):
         p = sample(i)
         try:
-            return await run_in_threadpool(detector.check_path, str(p))
+            return await run_in_threadpool(checked, p, fresh)
         except CheckError as e:
             raise HTTPException(422, str(e)) from e
 

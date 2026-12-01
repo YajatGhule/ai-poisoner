@@ -236,8 +236,7 @@ function judge(name, j) {
   if (e.want === 'ai') return { cls: got === 'ai' ? 'ok' : got === 'unsure' ? 'near' : 'bad', mark: got === 'ai' ? '✓' : got === 'unsure' ? '~' : '✗', got };
   return { cls: got === 'ai' ? 'bad' : 'ok', mark: got === 'ai' ? '✗' : '✓', got };
 }
-// The short demo: one AI and one real picture, the spliced speech, one AI and one real song.
-const DEFAULT_STARS = ['Images/AI/ai_01.jpg', 'Images/Real/real_01.jpg', 'AI part at', 'AI song 1', 'Real song 2'];
+// The short demo files are marked by the server ("demo": true), so there is one list to keep.
 function loadStars() {
   try { const v = JSON.parse(localStorage.getItem('sentinel-stars-v2')); if (Array.isArray(v)) return new Set(v); } catch { /* none yet */ }
   return null;
@@ -312,7 +311,7 @@ $('qrun').onclick = async () => {
 async function samples() {
   sampleList = await (await fetch('/api/samples')).json().catch(() => []);
   if (!sampleList.length) return;
-  stars = loadStars() ?? new Set(sampleList.filter(s => DEFAULT_STARS.some(k => s.name.includes(k))).map(s => s.name));
+  stars = loadStars() ?? new Set(sampleList.filter(s => s.demo).map(s => s.name));
   drawQuick();
   const box = $('samples');
   const groups = {};
