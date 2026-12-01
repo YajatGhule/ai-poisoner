@@ -1,16 +1,16 @@
 #!/bin/bash
 # Smoke test for SENTINEL's on-screen image overlay (ImageScanService) on the phone.
-# Usage: smoke_overlay.sh [URL] [SHOT_DIR]
+# Usage: ANDROID_SERIAL=<serial from "adb devices"> smoke-overlay-android.sh [URL] [SHOT_DIR]
 # Never changes phone settings and never plays audio. Exit: 0 pass, 1 fail, 2 setup problem.
 set -u
 
-SERIAL=30883026440002J
+SERIAL=${ANDROID_SERIAL:?set ANDROID_SERIAL to the phone serial shown by "adb devices"}
 PKG=dev.yajatghule.aipoisoner
 SVC="$PKG/$PKG.ImageScanService"   # must match android:name in AndroidManifest.xml
 TAG=AiPoisoner                     # TAG in ImageScanService.kt
-ADB=/home/loopero/Android/Sdk/platform-tools/adb
+ADB=${ADB:-$(command -v adb || echo "${ANDROID_HOME:-$HOME/Android/Sdk}/platform-tools/adb")}
 URL=${1:-http://127.0.0.1:8766/gallery}
-SHOT_DIR=${2:-/home/loopero/.claude/jobs/28721ac5/tmp/phone/shots}
+SHOT_DIR=${2:-./smoke-shots}
 A=("$ADB" -s "$SERIAL")
 
 # 1. Device connected and accessibility service enabled (read-only checks).
