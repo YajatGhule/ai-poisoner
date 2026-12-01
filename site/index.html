@@ -6,125 +6,15 @@
 <title>SENTINEL: checking AI-made media on your own device</title>
 <meta name="description" content="SENTINEL checks pictures, voices and music for AI and helps artists protect their pictures. Everything runs on your own phone or laptop. A first-semester project at RV University.">
 <meta name="theme-color" content="#0b0b0b">
+<meta property="og:title" content="SENTINEL: checking AI-made media on your own device">
+<meta property="og:description" content="Detectors for AI pictures, voices and music, plus a picture protector. All on your own phone or laptop.">
+<meta property="og:image" content="img/poster.jpg">
+<meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230b0b0b'/><path d='M50 14 82 28v22c0 18-13 30-32 36C31 80 18 68 18 50V28z' fill='none' stroke='%23c9a24a' stroke-width='6'/></svg>">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap">
-<style>
-:root{--bg:#0b0b0b;--panel:#121212;--line:#2a2a2a;--text:#d6d3cc;--dim:#8c8a85;--faint:#5d5b57;--white:#f3f0e8;--gold:#c9a24a;--gold-d:#8f7230;--red:#b4574a;--green:#6c9a7b;--amber:#b99a55}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:400 17px/1.65 'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-::selection{background:var(--gold);color:#000}
-a{color:var(--white);text-decoration:underline;text-decoration-color:var(--gold-d);text-underline-offset:3px;transition:.15s}
-a:hover{color:var(--gold);text-decoration-color:var(--gold)}
-.serif{font-family:Newsreader,Georgia,serif}
-.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.02em}
-.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
-
-/* top bar */
-.top{border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding-top:18px;padding-bottom:16px}
-.top b{font:500 15px 'IBM Plex Sans';letter-spacing:.24em;color:var(--white)}
-.top nav{display:flex;gap:26px;font-size:14px;flex-wrap:wrap}
-.top nav a{color:var(--dim);text-decoration:none}.top nav a:hover{color:var(--gold)}
-
-/* intro */
-.intro{padding:92px 0 70px;display:grid;grid-template-columns:7fr 4fr;gap:70px;align-items:end}
-h1{font:300 clamp(40px,6.2vw,84px)/1.02 Newsreader,serif;letter-spacing:-.02em;color:var(--white)}
-h1 em{font-style:italic;color:var(--gold)}
-.intro p{color:var(--dim);font-size:17px}
-.meta{border-top:1px solid var(--line);margin-top:26px}
-.meta div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
-.meta dt{color:var(--faint)}.meta dd{color:var(--text);text-align:right}
-@media(max-width:860px){.intro{grid-template-columns:1fr;gap:34px;padding-top:56px}}
-
-.poster{padding-bottom:20px}
-.poster img{width:100%;display:block;border:1px solid var(--line)}
-.cap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:12px 0 0;color:var(--dim);font-size:14px}
-
-/* sections */
-section{border-top:1px solid var(--line);padding:76px 0;display:grid;grid-template-columns:3fr 8fr;gap:50px}
-section>.lab{font:400 13px 'IBM Plex Mono',monospace;color:var(--gold);letter-spacing:.04em}
-section>.lab span{display:block;color:var(--faint);margin-top:6px}
-h2{font:400 clamp(28px,3.4vw,42px)/1.12 Newsreader,serif;color:var(--white);letter-spacing:-.01em;margin-bottom:22px;max-width:640px}
-.body p{max-width:640px;margin-bottom:16px}
-.body p.big{font:300 clamp(21px,2.3vw,28px)/1.4 Newsreader,serif;color:var(--white)}
-@media(max-width:860px){section{grid-template-columns:1fr;gap:18px;padding:56px 0}}
-
-/* three media */
-.three{display:grid;grid-template-columns:repeat(3,1fr);margin-top:30px;border:1px solid var(--line)}
-.three div{padding:22px 22px 24px;border-right:1px solid var(--line)}
-.three div:last-child{border-right:0}
-.three h3{font:400 22px Newsreader,serif;color:var(--white);margin-bottom:6px}
-.three p{font-size:15px;color:var(--dim);margin:0}
-.three small{display:block;margin-top:14px;color:var(--faint);font:400 12.5px 'IBM Plex Mono',monospace}
-@media(max-width:760px){.three{grid-template-columns:1fr}.three div{border-right:0;border-bottom:1px solid var(--line)}.three div:last-child{border-bottom:0}}
-
-/* verdict replay */
-.replay{display:grid;grid-template-columns:5fr 6fr;gap:0;border:1px solid var(--line);margin-top:28px}
-.replay ul{list-style:none;border-right:1px solid var(--line)}
-.replay li button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);font:inherit;font-size:15px;padding:15px 20px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
-.replay li:last-child button{border-bottom:0}
-.replay li button span{color:var(--faint);font:400 12.5px 'IBM Plex Mono',monospace}
-.replay li button:hover{background:#161616}
-.replay li button.on{background:#181611;color:var(--white);box-shadow:inset 3px 0 var(--gold)}
-.out{padding:24px 26px}
-.out .f{color:var(--faint);font:400 12.5px 'IBM Plex Mono',monospace}
-.out .v{font:300 29px/1.2 Newsreader,serif;color:var(--white);margin:12px 0 22px;min-height:70px}
-.scale{position:relative;height:6px;background:linear-gradient(90deg,var(--green) 0 40%,var(--amber) 40% 80%,var(--red) 80%);opacity:.9}
-.scale i{position:absolute;top:-7px;width:2px;height:20px;background:var(--white);left:0;transition:left .9s cubic-bezier(.2,.8,.2,1)}
-.ticks{display:flex;justify-content:space-between;font:400 12px 'IBM Plex Mono',monospace;color:var(--faint);margin-top:12px}
-.out p{font-size:14.5px;color:var(--dim);margin-top:18px}
-@media(max-width:760px){.replay{grid-template-columns:1fr}.replay ul{border-right:0;border-bottom:1px solid var(--line)}}
-figure.tlfig{margin-top:34px}
-figure.tlfig img{width:100%;display:block;border:1px solid var(--line)}
-figcaption{color:var(--dim);font-size:14px;margin-top:10px;max-width:640px}
-
-/* table */
-section>div{min-width:0}
-.tw{overflow-x:auto}
-table{width:100%;min-width:560px;border-collapse:collapse;margin-top:24px;font-size:15px}
-th{font:400 12px 'IBM Plex Mono',monospace;color:var(--faint);text-align:left;padding:0 12px 10px 0;border-bottom:1px solid var(--line);font-weight:400}
-td{padding:13px 12px 13px 0;border-bottom:1px solid var(--line);vertical-align:middle}
-td:first-child{color:var(--white)}
-.bar{display:flex;align-items:center;gap:12px;min-width:150px}
-.bar i{display:block;height:3px;background:var(--gold);width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
-.bar span{font:400 13px 'IBM Plex Mono',monospace;color:var(--gold)}
-.small{font-size:14.5px;color:var(--dim);max-width:640px;margin-top:18px}
-
-/* fails */
-.fails{margin-top:8px}
-.fails div{padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 2fr;gap:30px}
-.fails div:last-child{border-bottom:1px solid var(--line)}
-.fails b{font:400 21px Newsreader,serif;color:var(--white)}
-.fails p{margin:0;color:var(--dim);font-size:15.5px;max-width:none}
-@media(max-width:760px){.fails div{grid-template-columns:1fr;gap:6px}}
-
-/* steps */
-.steps{list-style:none;counter-reset:s;max-width:700px}
-.steps li{counter-increment:s;padding:20px 0 20px 54px;border-top:1px solid var(--line);position:relative}
-.steps li:last-child{border-bottom:1px solid var(--line)}
-.steps li::before{content:counter(s);position:absolute;left:0;top:20px;font:300 28px Newsreader,serif;color:var(--gold)}
-.steps b{font:400 20px Newsreader,serif;color:var(--white);display:block;margin-bottom:2px}
-.steps p{margin:0;font-size:15.5px;color:var(--dim)}
-
-/* documents */
-.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:10px}
-@media(max-width:760px){.docs{grid-template-columns:1fr}}
-.doc img{width:100%;display:block;border:1px solid var(--line);background:#fff}
-.doc h3{font:400 24px Newsreader,serif;color:var(--white);margin:16px 0 4px}
-.doc p{font-size:15px;color:var(--dim);margin-bottom:12px}
-.doc .dl{display:flex;gap:18px;flex-wrap:wrap;font-size:14.5px}
-.doc.rep img{aspect-ratio:4/3;object-fit:cover;object-position:top}
-
-footer{border-top:1px solid var(--line);padding:30px 0 56px;color:var(--faint);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-.fade{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
-.fade.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#about">Skip to content</a>
 
 <div class="top"><div class="wrap">
   <b>SENTINEL</b>
@@ -132,9 +22,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></div>
 
 <div class="wrap intro">
-  <h1>Is it real, or <em>made by a machine?</em> Check on your own device.</h1>
+  <h1>Check if a picture, voice or song is <em>AI&#8209;made</em>, on your own phone.</h1>
   <div>
-    <p>SENTINEL looks at a picture, a voice or a song and says AI, Unsure or Human. A second tool changes a picture very slightly so image AI reads it wrongly. Nothing is sent to a server.</p>
+    <p>SENTINEL gives a verdict of AI, Unsure or Human for images, voices and music, and nothing is uploaded. A second tool changes your own picture slightly so image AI reads it wrongly. It is a first-semester project at RV University, with the code, report and poster below.</p>
     <dl class="meta">
       <div><dt>Course</dt><dd>Structured Innovation with Design Thinking, CS1929</dd></div>
       <div><dt>School</dt><dd>RV University, Mysuru Campus</dd></div>
@@ -144,13 +34,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div>
 
-<div class="wrap poster fade">
+<div class="wrap poster">
   <a href="files/SENTINEL_Poster_G14.pdf"><img src="img/poster.jpg" alt="The SENTINEL project poster, 6 by 3 feet, with twelve design thinking cards"></a>
   <div class="cap"><span>Our project poster, filled in on the course template.</span><a href="files/SENTINEL_Poster_G14.pdf">Open the poster (PDF)</a></div>
 </div>
 
 <div class="wrap">
-<section id="about" class="fade">
+<section id="about">
   <div class="lab">01<span>The problem</span></div>
   <div class="body">
     <p class="big">Pictures, voices and songs made by AI now sit next to real ones, and most people cannot tell the difference.</p>
@@ -164,7 +54,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="try" class="fade">
+<section id="try">
   <div class="lab">02<span>Verdicts</span></div>
   <div class="body">
     <h2>What a verdict looks like</h2>
@@ -184,7 +74,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="shield" class="fade">
+<section id="shield">
   <div class="lab">03<span>The shield</span></div>
   <div class="body">
     <h2>Protecting a picture from image AI</h2>
@@ -192,16 +82,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <p>Measured on the real Stable Diffusion encoder, as the mean of six photographs of about 960 by 640 pixels. The bar shows how many times further the picture moves than random noise of the same size would move it.</p>
     <div class="tw"><table id="tbl">
       <tr><th>Setting</th><th>Max change</th><th>Time</th><th>PSNR / SSIM</th><th>Versus noise</th></tr>
-      <tr><td>Light, Cloak</td><td>4 / 255</td><td>39 s</td><td>40.9 dB / 0.994</td><td><div class="bar"><i data-w="6.9"></i><span>6.9x</span></div></td></tr>
-      <tr><td>Standard, Cloak</td><td>8 / 255</td><td>97 s</td><td>35.0 dB / 0.978</td><td><div class="bar"><i data-w="4.3"></i><span>4.3x</span></div></td></tr>
-      <tr><td>Strong, Cloak</td><td>16 / 255</td><td>132 s</td><td>29.2 dB / 0.939</td><td><div class="bar"><i data-w="3.2"></i><span>3.2x</span></div></td></tr>
-      <tr><td>Standard, Scramble</td><td>8 / 255</td><td>81 s</td><td>35.5 dB / 0.971</td><td><div class="bar"><i data-w="6.5"></i><span>6.5x</span></div></td></tr>
+      <tr><td>Light, Cloak</td><td>4 / 255</td><td>39 s</td><td>40.9 dB / 0.994</td><td><div class="bar"><i style="width:98.6%"></i><span>6.9x</span></div></td></tr>
+      <tr><td>Standard, Cloak</td><td>8 / 255</td><td>97 s</td><td>35.0 dB / 0.978</td><td><div class="bar"><i style="width:61.4%"></i><span>4.3x</span></div></td></tr>
+      <tr><td>Strong, Cloak</td><td>16 / 255</td><td>132 s</td><td>29.2 dB / 0.939</td><td><div class="bar"><i style="width:45.7%"></i><span>3.2x</span></div></td></tr>
+      <tr><td>Standard, Scramble</td><td>8 / 255</td><td>81 s</td><td>35.5 dB / 0.971</td><td><div class="bar"><i style="width:92.9%"></i><span>6.5x</span></div></td></tr>
     </table></div>
     <p class="small">About 95% of the effect found on the small TAESD model carried over to the real encoder, and most of it survived JPEG quality 85 and halving the picture size.</p>
   </div>
 </section>
 
-<section id="limits" class="fade">
+<section id="limits">
   <div class="lab">04<span>Where it fails</span></div>
   <div class="body">
     <h2>What did not work</h2>
@@ -214,7 +104,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="process" class="fade">
+<section id="process">
   <div class="lab">05<span>Process</span></div>
   <div class="body">
     <h2>How we worked through design thinking</h2>
@@ -228,7 +118,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="documents" class="fade">
+<section id="documents">
   <div class="lab">06<span>Report, deck, poster</span></div>
   <div class="body" style="max-width:none">
     <h2>The full write-up</h2>
@@ -256,7 +146,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </section>
 </div>
 
-<footer><div class="wrap"><span>SENTINEL. RV University, Mysuru Campus. School of Engineering.</span><span>Group G14. <a href="https://github.com/YajatGhule/ai-poisoner">Source on GitHub</a></span></div></footer>
+<footer><div class="wrap"><span>SENTINEL. RV University, Mysuru Campus. School of Engineering.</span><span>Group G14. <a href="https://github.com/YajatGhule/ai-poisoner">Source</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></span></div></footer>
 
 <script>
 const $=s=>document.querySelector(s);
@@ -266,14 +156,12 @@ const S=[
  {n:'Speech with an AI part',k:'voice',s:16,u:1,f:'SPEECH.WAV, 1:58',m:'16% of 58 windows sound AI, at 0:58 to 1:24. The overall verdict is Unsure, and the stretch is found.'},
  {n:'Suno track',k:'music',s:95,f:'TRACK.MP3',m:'95% AI. The music model calls AI at 0.80 or more.'},
  {n:'Public-domain track',k:'music',s:58,f:'PD_TRACK.MP3',m:'58% AI. The evidence is weak, so it says Unsure instead of guessing.'}];
-$('#list').innerHTML=S.map((x,i)=>`<li><button data-i="${i}">${x.n}<span>${x.k}</span></button></li>`).join('');
+S.forEach((x,i)=>{const li=document.createElement('li'),b=document.createElement('button'),sp=document.createElement('span');
+ b.type='button';b.dataset.i=i;b.append(x.n);sp.textContent=x.k;b.append(sp);li.append(b);$('#list').append(li)});
 function label(x){return x.u?'Parts sound AI':x.s>=80?`Likely AI-generated (${x.s}% AI)`:x.s>=40?`Unsure (${x.s}% AI)`:`Likely not AI (${x.s}% AI)`}
 function show(i){document.querySelectorAll('#list button').forEach((b,j)=>b.classList.toggle('on',i===j));const x=S[i];
  $('#f').textContent=x.f;$('#v').textContent=label(x);$('#n').textContent=x.m;$('#ptr').style.left=x.s+'%'}
 document.querySelectorAll('#list button').forEach(b=>b.onclick=()=>show(+b.dataset.i));show(0);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
- e.target.querySelectorAll('.bar i').forEach(g=>g.style.width=g.dataset.w/7*100+'%');io.unobserve(e.target)}),{threshold:.12});
-document.querySelectorAll('.fade').forEach(e=>io.observe(e));
 </script>
 </body>
 </html>
