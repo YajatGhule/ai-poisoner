@@ -4,21 +4,21 @@
  "format": "png",
  "width": 960,
  "height": 720,
- "seconds": 73.3,
+ "seconds": 74.5,
  "metrics": {
-  "psnr_db": 34.54,
-  "ssim": 0.9848,
+  "psnr_db": 36.3,
+  "ssim": 0.961,
   "max_change": 8.0,
-  "latent_shift": 0.626,
-  "random_noise_shift": 0.132,
-  "times_random_noise": 4.7,
-  "shift_after_jpeg85": 0.603,
-  "shift_after_half_size": 0.564,
+  "latent_shift": 0.565,
+  "random_noise_shift": 0.142,
+  "times_random_noise": 4.0,
+  "shift_after_jpeg85": 0.552,
+  "shift_after_half_size": 0.502,
   "model": "taesd",
   "strength": "standard",
   "mode": "cloak",
   "steps": 40,
   "eps_255": 8.0
  },
- "credit": "Photo: Ralf Roletschek, CC BY-SA 2.5, via Wikimedia Commons; the protected copy is shared under the same licence."
+ "credit": "Photo: the author's own cat."
 }
