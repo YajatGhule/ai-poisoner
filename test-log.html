@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test log | SENTINEL</title><link rel="stylesheet" href="style.css">
+<style>.page table{font-size:14.5px}.page th,.page td{padding-right:14px}.page h1{margin-bottom:18px}</style></head>
+<body>
+<div class="top"><div class="wrap"><b>SENTINEL</b><nav><a href="index.html">Back to the project</a></nav></div></div>
+<main class="wrap page">
+<h1>Test log</h1>
+<p>Run on 1 December 2026 with SENTINEL 0.5.0, on a ThinkPad T490 (CPU only, no GPU), with every model running on the
+laptop. The files are the demo set in <code>testing files</code> (credits are in its <code>CREDITS.txt</code>). Each file was checked once
+through the desktop app's own check, exactly as a user would check it.</p>
+<p>How a verdict is made: an image or song is <strong>AI</strong> from a score of 0.80, <strong>Human</strong> below 0.40, and <strong>Unsure</strong> in
+between. A voice recording is checked in windows, and a verdict also says whether only parts of it sound AI.
+<strong>Unsure is not an error</strong>: it means the evidence is weak.</p>
+<p>These sets are small. Read the counts as what happened on these files, not as an accuracy figure for the app.</p>
+<h2>Summary</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Test files</th>
+<th>Called AI</th>
+<th>Unsure</th>
+<th>Called Human</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI images</td>
+<td>4</td>
+<td>3</td>
+<td>1</td>
+<td>0</td>
+<td>3 of 4 called AI, none called Human</td>
+</tr>
+<tr>
+<td>Real images</td>
+<td>5</td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
+<td>3 of 5 called Human, 1 real photo wrongly called AI</td>
+</tr>
+<tr>
+<td>AI songs</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>3 of 3 called AI</td>
+</tr>
+<tr>
+<td>Real songs</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1 of 2 called Human, none called AI</td>
+</tr>
+<tr>
+<td>AI voice</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1 of 1 called AI</td>
+</tr>
+<tr>
+<td>Real voice</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1 of 1 called Human</td>
+</tr>
+<tr>
+<td>Real speech with an AI part spliced in</td>
+<td>1</td>
+<td>partly</td>
+<td></td>
+<td></td>
+<td>The AI stretch was found (see below)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Out of the 9 test images, 6 got the right confident answer (3 of 4 AI images called AI, and 3 of 5 real images called
+Human), 2 were Unsure, and 1 was wrong: one of our own real photos was called AI. Nothing was wrongly called Human.</p>
+<h2>Images (9 files)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Truth</th>
+<th>Verdict</th>
+<th>Score</th>
+<th>Right?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ai_01.jpg</td>
+<td>AI</td>
+<td>AI</td>
+<td>0.99</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>ai_02.png</td>
+<td>AI</td>
+<td>AI</td>
+<td>0.99</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>ai_05.png</td>
+<td>AI</td>
+<td>Unsure</td>
+<td>0.75</td>
+<td>not confident</td>
+</tr>
+<tr>
+<td>ai_08.png</td>
+<td>AI</td>
+<td>AI</td>
+<td>0.86</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>real_01.jpg</td>
+<td>Real</td>
+<td>Human</td>
+<td>0.30</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>real_02.jpg</td>
+<td>Real</td>
+<td>Unsure</td>
+<td>0.78</td>
+<td>not confident</td>
+</tr>
+<tr>
+<td>real_03.jpg</td>
+<td>Real</td>
+<td>Human</td>
+<td>0.49</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>real_05.jpg</td>
+<td>Real</td>
+<td>Human</td>
+<td>0.59</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Original.jpg (our own photo of a cat)</td>
+<td>Real</td>
+<td>AI</td>
+<td>0.85</td>
+<td><strong>no</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The last row is the one to remember: a real photograph taken by the author was called AI. This is why a verdict is a
+hint and never proof, and why the phone overlay only says AI at 0.95 or more.</p>
+<h2>Music (5 files)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Truth</th>
+<th>Verdict</th>
+<th>Score</th>
+<th>Right?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI song 1 (Suno)</td>
+<td>AI</td>
+<td>AI</td>
+<td>0.95</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>AI song 2 (Suno)</td>
+<td>AI</td>
+<td>AI</td>
+<td>0.94</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>AI song 3 (Udio)</td>
+<td>AI</td>
+<td>AI</td>
+<td>0.92</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Real song 1 (Dorian Concept)</td>
+<td>Real</td>
+<td>Human</td>
+<td>0.11</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Real song 2 (Hash)</td>
+<td>Real</td>
+<td>Unsure</td>
+<td>0.45</td>
+<td>not confident</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Voices (3 files)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Truth</th>
+<th>Verdict</th>
+<th>Right?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI voice (Kokoro)</td>
+<td>AI</td>
+<td>Likely an AI voice</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Real voice (audiobook speakers)</td>
+<td>Real</td>
+<td>Likely a human voice</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Real speech with an AI voice from 0:57 to 1:23</td>
+<td>Part AI</td>
+<td>Parts sound AI, 9 of 58 windows flagged, found at 0:58 to 1:24</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Other results kept for the record</h2>
+<ul>
+<li>Voice model on an engine it had never heard (Meta MMS): 9 of 29 clips were called AI.</li>
+<li>Phone overlay test: a real photograph of a boat rescue was called AI.</li>
+<li>Picture protection (Standard, Cloak) on the cat photo: PSNR 36.3 dB, SSIM 0.961, a largest change of 8 of 255, and a
+  latent shift 4.0 times that of random noise of the same size. Measured at the Stable Diffusion encoder only.</li>
+</ul>
+<h2>Not tested</h2>
+<p>Commercial voice cloning, mainstream commercial music, and the picture protection against a full image generator were
+not tested. There was no GPU.</p>
+</main></body></html>
