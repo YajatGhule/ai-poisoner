@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Extension test page | SENTINEL</title><link rel="stylesheet" href="style.css">
+<style>
+.page{max-width:1120px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:26px 0 10px}
+figure{margin:0;border:1px solid var(--line);background:var(--panel)}
+figure img{width:100%;height:210px;object-fit:cover;display:block}
+figcaption{font-size:13px;color:var(--dim);padding:10px 12px;line-height:1.5}
+figcaption b{color:var(--white);font-weight:500}
+</style></head>
+<body>
+<div class="top"><div class="wrap"><b>SENTINEL</b><nav><a href="index.html">Back to the project</a></nav></div></div>
+<main class="wrap page">
+<h1>Extension test page</h1>
+<p>A page of 4 AI-made and 4 real pictures for trying the SENTINEL Chrome extension. With the extension installed and
+switched on, each picture gets an <b>AI</b>, <b>Unsure</b> or <b>Human</b> badge within a few seconds. The file name says
+what the picture really is. Right-click a picture and choose <i>Protect this image with SENTINEL</i> to try the protection.</p>
+<p>Install the extension from the <a href="https://github.com/YajatGhule/ai-poisoner/tree/main/extension">extension folder</a>
+of the repository (Chrome, Extensions, Developer mode, Load unpacked). The results for these same pictures are in the
+<a href="test-log.html">test log</a>: a verdict is a hint and never proof.</p>
+<div class="g">
+<figure><img src="gallery/ai_01.jpg" alt="ai_01.jpg, a test picture that is AI" loading="lazy"><figcaption><b>ai_01.jpg</b> (AI)<br><a href="https://commons.wikimedia.org/wiki/File:Artificial_intelligence_in_education.jpg">&quot;Artificial intelligence in education&quot;</a>, Rahma Abdelrahman, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></figcaption></figure>
+<figure><img src="gallery/ai_02.png" alt="ai_02.png, a test picture that is AI" loading="lazy"><figcaption><b>ai_02.png</b> (AI)<br><a href="https://commons.wikimedia.org/wiki/File:Banniere_Urbanisme_Estrablin_Historique.png">&quot;Banniere Urbanisme Estrablin Historique&quot;</a>, Google Gemini / User:Jlgay38, public domain</figcaption></figure>
+<figure><img src="gallery/ai_05.png" alt="ai_05.png, a test picture that is AI" loading="lazy"><figcaption><b>ai_05.png</b> (AI)<br><a href="https://commons.wikimedia.org/wiki/File:ChatGPT_Image_8_mai_2025%2C_14_18_04.png">&quot;ChatGPT Image 8 mai 2025, 14 18 04&quot;</a>, TChira, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+<figure><img src="gallery/ai_08.png" alt="ai_08.png, a test picture that is AI" loading="lazy"><figcaption><b>ai_08.png</b> (AI)<br><a href="https://commons.wikimedia.org/wiki/File:Conf%C3%A9d%C3%A9ration_Europ%C3%A9enne_des_Anciens_Combattants_et_Militaires.png">&quot;Confederation Europeenne des Anciens Combattants et Militaires&quot;</a>, Gemini, public domain</figcaption></figure>
+<figure><img src="gallery/real_01.jpg" alt="real_01.jpg, a test picture that is Real" loading="lazy"><figcaption><b>real_01.jpg</b> (Real)<br><a href="https://commons.wikimedia.org/wiki/File:04-09-12-Schaupfl%C3%BCgen-Fahrenwalde-RalfR-IMG_1232.jpg">&quot;Schaupfluegen Fahrenwalde&quot;</a>, Ralf Roletschek, <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a></figcaption></figure>
+<figure><img src="gallery/real_02.jpg" alt="real_02.jpg, a test picture that is Real" loading="lazy"><figcaption><b>real_02.jpg</b> (Real)<br><a href="https://commons.wikimedia.org/wiki/File:A_man_carries_a_huge_hammerhead_through_the_streets_of_Mogadishu.jpg">&quot;A man carries a huge hammerhead through the streets of Mogadishu&quot;</a>, Marco Gualazzini, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+<figure><img src="gallery/real_03.jpg" alt="real_03.jpg, a test picture that is Real" loading="lazy"><figcaption><b>real_03.jpg</b> (Real)<br><a href="https://commons.wikimedia.org/wiki/File:2015_K%C5%82odzko%2C_ul._Dusznicka%2C_myjnia_samochodowa_02.jpg">&quot;Klodzko, ul. Dusznicka, car wash&quot;</a>, Jacek Halicki, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+<figure><img src="gallery/real_05.jpg" alt="real_05.jpg, a test picture that is Real" loading="lazy"><figcaption><b>real_05.jpg</b> (Real)<br><a href="https://commons.wikimedia.org/wiki/File:20160805_-_Inle_Lake%2C_Myanmar_-_8453_DxO.jpg">&quot;Inle Lake, Myanmar&quot;</a>, Jakub Halun, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+</div>
+<p class="small">Pictures from Wikimedia Commons, shared unchanged for testing and education. Click a caption for the
+original page, author and licence.</p>
+</main>
+<footer><div class="wrap"><span>SENTINEL. RV University, Mysuru Campus.</span><span><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></span></div></footer>
+</body></html>
