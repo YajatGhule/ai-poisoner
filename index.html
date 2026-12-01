@@ -108,13 +108,13 @@ td:first-child{color:var(--white)}
 .steps p{margin:0;font-size:15.5px;color:var(--dim)}
 
 /* documents */
-.docs{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:10px}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:10px}
 @media(max-width:760px){.docs{grid-template-columns:1fr}}
 .doc img{width:100%;display:block;border:1px solid var(--line);background:#fff}
 .doc h3{font:400 24px Newsreader,serif;color:var(--white);margin:16px 0 4px}
 .doc p{font-size:15px;color:var(--dim);margin-bottom:12px}
 .doc .dl{display:flex;gap:18px;flex-wrap:wrap;font-size:14.5px}
-.doc.rep img{max-width:360px}
+.doc.rep img{aspect-ratio:4/3;object-fit:cover;object-position:top}
 
 footer{border-top:1px solid var(--line);padding:30px 0 56px;color:var(--faint);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -128,7 +128,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <div class="top"><div class="wrap">
   <b>SENTINEL</b>
-  <nav><a href="#about">About</a><a href="#try">Verdicts</a><a href="#shield">Shield</a><a href="#limits">Limits</a><a href="#process">Process</a><a href="#documents">Report and poster</a><a href="https://github.com/YajatGhule/ai-poisoner">Code</a></nav>
+  <nav><a href="#about">About</a><a href="#try">Verdicts</a><a href="#shield">Shield</a><a href="#limits">Limits</a><a href="#process">Process</a><a href="#documents">Report, deck, poster</a><a href="https://github.com/YajatGhule/ai-poisoner">Code</a></nav>
 </div></div>
 
 <div class="wrap intro">
@@ -229,7 +229,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </section>
 
 <section id="documents" class="fade">
-  <div class="lab">06<span>Report and poster</span></div>
+  <div class="lab">06<span>Report, deck, poster</span></div>
   <div class="body" style="max-width:none">
     <h2>The full write-up</h2>
     <div class="docs">
@@ -238,6 +238,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <h3>Final report</h3>
         <p>23 pages: literature survey of 25 papers, problem statements, method, results and conclusion.</p>
         <div class="dl"><a href="files/SENTINEL_Final_Report_G14.pdf">Read online (PDF)</a><a href="files/SENTINEL_Final_Report_G14.pdf" download>Download</a></div>
+      </div>
+      <div class="doc">
+        <a href="files/SENTINEL_Final_Presentation_G14.pdf"><img src="img/deck.jpg" alt="A slide from the SENTINEL final presentation" loading="lazy"></a>
+        <h3>Final presentation</h3>
+        <p>The 10 slide jury deck: problem, approach, results, honest limits and next steps.</p>
+        <div class="dl"><a href="files/SENTINEL_Final_Presentation_G14.pdf">Open (PDF)</a><a href="files/SENTINEL_Final_Presentation_G14.pptx" download>Editable (PPTX)</a></div>
       </div>
       <div class="doc">
         <a href="files/SENTINEL_Poster_G14.pdf"><img src="img/poster.jpg" alt="The SENTINEL poster" loading="lazy"></a>
