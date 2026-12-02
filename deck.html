@@ -13,6 +13,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Segoe UI",Inter,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
 body{background:radial-gradient(900px 600px at 50% 40%,#1b1810 0,#0c0c0c 70%)}
+.slide.img{padding:0;background:#fff}.slide.img::before{display:none}.slide.img img{width:100%;height:100%;object-fit:contain;display:block;user-select:none}
 .stagewrap{position:fixed;inset:0;display:grid;place-items:center}
 #stage{width:1280px;height:720px;position:absolute;left:50%;top:calc(50% - 26px);transform:translate(-50%,-50%);transform-origin:center;flex:none}
 .slide{position:absolute;inset:0;padding:64px 80px 70px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(70px) scale(.985);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s .7s;
@@ -247,14 +248,23 @@ p,li{font-size:22px;color:var(--dim);line-height:1.45}
 
 <div class="hint" id="hint">Click, press space, or swipe to move. F for fullscreen.</div>
 <div class="hud">
-  <div class="grp"><a href="./">← Site</a></div>
+  <div class="grp"><a href="./">← Site</a><a id="swap" href="?deck=original">Show the original deck</a></div>
   <div class="dots" id="dots"></div>
   <div class="grp"><span id="count">1 / 10</span><button id="fs" class="k" title="Fullscreen (F)">Fullscreen</button></div>
 </div>
 
 <script>
 (function(){
-  var stage=document.getElementById('stage'),slides=[].slice.call(stage.querySelectorAll('.slide')),n=slides.length;
+  var stage=document.getElementById('stage');
+  var orig=/[?&]deck=original/.test(location.search);
+  var sw2=document.getElementById('swap');
+  if(orig){
+    [].forEach.call(stage.querySelectorAll('.slide'),function(s){s.remove()});
+    for(var q=1;q<=10;q++){var s=document.createElement('section');s.className='slide img';s.setAttribute('data-title','Original slide '+q);
+      var im=document.createElement('img');im.src='img/deck-original/s-'+(q<10?'0':'')+q+'.jpg';im.alt='Original deck, slide '+q;im.draggable=false;if(q>1)im.loading='lazy';s.appendChild(im);stage.appendChild(s)}
+    sw2.textContent='Show the new deck';sw2.href=location.pathname+location.hash;
+  }else{sw2.textContent='Show the original deck';sw2.href=location.pathname+'?deck=original'+location.hash}
+  var slides=[].slice.call(stage.querySelectorAll('.slide')),n=slides.length;
   var bar=document.getElementById('bar'),count=document.getElementById('count'),dotsEl=document.getElementById('dots');
   var cur=0,step=0,maxStep=[];
   /* steps: a slide's builds appear in groups. The first group shows on arrival, data-step=2.. wait for a click */
