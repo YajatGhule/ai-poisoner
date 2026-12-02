@@ -14,7 +14,7 @@
 html,body{height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Segoe UI",Inter,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
 body{background:radial-gradient(900px 600px at 50% 40%,#1b1810 0,#0c0c0c 70%)}
 .stagewrap{position:fixed;inset:0;display:grid;place-items:center}
-#stage{width:1280px;height:720px;position:relative;transform-origin:center;flex:none}
+#stage{width:1280px;height:720px;position:absolute;left:50%;top:calc(50% - 26px);transform:translate(-50%,-50%);transform-origin:center;flex:none}
 .slide{position:absolute;inset:0;padding:64px 80px 70px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(70px) scale(.985);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s .7s;
   background:linear-gradient(180deg,#171612,#101010);border:1px solid #26231a;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.04);overflow:hidden}
 .slide::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 300px at 85% -10%,rgba(201,162,74,.13),transparent 70%);pointer-events:none}
@@ -101,7 +101,7 @@ p,li{font-size:22px;color:var(--dim);line-height:1.45}
 @keyframes hint{0%{opacity:0;transform:translate(-50%,10px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 @page{size:1280px 720px;margin:0}
 @media print{html,body{overflow:visible;height:auto;background:#0c0c0c;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .stagewrap{position:static;display:block}#stage{transform:none!important;margin:0!important;height:auto}
+ .stagewrap{position:static;display:block}#stage{transform:none!important;position:relative!important;left:0!important;top:0!important;height:auto}
  .slide{position:relative;width:1280px;height:720px;opacity:1!important;visibility:visible!important;transform:none!important;page-break-after:always;break-after:page;border:0;border-radius:0;box-shadow:none;transition:none}
  .b{opacity:1!important;transform:none!important;transition:none}.hud,.bar,.hint{display:none}}
 @media(max-width:700px){.dots{display:none}.hud .k{display:none}}
@@ -266,7 +266,7 @@ p,li{font-size:22px;color:var(--dim);line-height:1.45}
     var d=document.createElement('i');d.onclick=function(e){e.stopPropagation();go(i)};dotsEl.appendChild(d);
   });
   var dots=dotsEl.children;
-  function fit(){var k=Math.min(innerWidth/1280,(innerHeight-52)/720);stage.style.transform='scale('+k+')';stage.style.marginTop='-'+(46*(1-k))+'px'}
+  function fit(){var k=Math.min(innerWidth/1280,(innerHeight-52)/720);stage.style.transform='translate(-50%,-50%) scale('+k+')'}
   addEventListener('resize',fit);fit();
   function show(i,st){
     slides.forEach(function(s,j){s.classList.toggle('on',j===i);s.classList.toggle('past',j<i)});
