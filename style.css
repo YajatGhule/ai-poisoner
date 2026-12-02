@@ -267,3 +267,52 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 @media(max-width:560px){.top .wrap{flex-direction:column;align-items:flex-start;gap:12px}.top nav a{padding:5px 10px;font-size:13px}.key{padding:11px 16px}}
 footer{padding-top:34px;padding-bottom:40px}
 @media(max-width:560px){.top{position:static}.eyebrow{letter-spacing:.08em;font-size:11px;border-radius:12px}html{scroll-padding-top:12px}}
+
+/* ===== Polish pass 2: scroll animation + finish ===== */
+body{background:radial-gradient(1100px 520px at 18% calc(-80px - var(--sy,0px)*.25),rgba(201,162,74,.11),transparent 70%),#0f0f0f}
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:80;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold-d),var(--gold));box-shadow:0 0 10px rgba(201,162,74,.5)}
+.top.stuck{box-shadow:inset 0 1px 0 var(--hi),0 14px 28px -12px #000}
+.totop{position:fixed;right:22px;bottom:22px;z-index:70;width:46px;height:46px;border-radius:12px;background:var(--plate-2);border:1px solid var(--cut);color:var(--gold);font-size:20px;line-height:1;cursor:pointer;
+  box-shadow:inset 0 1px 0 var(--hi),0 6px 12px var(--lo);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:active{box-shadow:inset 0 2px 6px var(--lo);transform:translateY(2px)}
+
+/* poster tilts up into place as you scroll */
+.poster a{display:block;transform-origin:50% 100%;will-change:transform}
+
+/* headings draw a gold rule */
+h2::after{content:"";display:block;height:2px;width:0;margin-top:16px;background:linear-gradient(90deg,var(--gold),transparent);transition:width .9s .25s cubic-bezier(.2,.7,.2,1)}
+.rv.in h2::after,h2.in::after{width:72px}
+.body>h2.rv:not(.in)::after{width:0}
+
+/* staggered reveals use the delay set in JS */
+.rv{opacity:0;transform:translateY(26px)}
+.rv.in{opacity:1;transform:none}
+.three>div.rv,.fails>div.rv,.doc.rv{transform:translateY(34px) scale(.985)}
+.three>div.rv.in,.fails>div.rv.in,.doc.rv.in{transform:none}
+.fails>div.rv.in:hover{transform:translateY(-2px)}
+.steps>li.rv{transform:translateX(-22px)}
+.steps>li.rv.in{transform:none}
+
+/* docs cards */
+.docs{gap:26px}
+.doc{padding:18px 18px 22px;border-radius:14px;background:var(--plate);border:1px solid var(--cut);box-shadow:inset 0 1px 0 var(--hi),0 14px 28px -10px #000,0 2px 4px var(--lo)}
+.doc img{width:100%}
+.doc h3{margin-top:16px}
+
+/* footer */
+footer{margin-top:40px;border-top:1px solid var(--cut)}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--faint);font-size:14px}
+
+/* selection and scrollbar */
+html{scrollbar-color:#3a3a3a #0f0f0f;scrollbar-width:thin}
+
+@media print{.progress,.totop,.top{display:none}.rv{opacity:1!important;transform:none!important}body{background:#fff;color:#000}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}h2::after{width:72px;transition:none}.poster a{transform:none!important}}
+@media(max-width:560px){.totop{right:14px;bottom:14px}}
+.doc{display:flex;flex-direction:column}
+.doc>a{display:block}
+.doc img{height:190px;object-fit:contain;background:#fff}
+.doc.rep img{object-fit:cover;object-position:top}
+.doc p{flex:1;margin-bottom:14px}
+.doc .dl{display:flex;flex-wrap:wrap;margin-top:auto}
