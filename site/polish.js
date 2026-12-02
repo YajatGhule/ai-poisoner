@@ -83,3 +83,10 @@
   addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;g.classList.add('on');if(!run){run=true;requestAnimationFrame(loop)}},{passive:true});
   document.addEventListener('pointerleave',function(){g.classList.remove('on')});
 })();
+
+(function(){
+  /* labels for the table cards on phones */
+  var t=document.getElementById('tbl');if(!t)return;
+  var h=[].map.call(t.rows[0].cells,function(c){return c.textContent.trim()});
+  [].slice.call(t.rows,1).forEach(function(r){[].forEach.call(r.cells,function(c,i){if(i>0)c.setAttribute('data-l',h[i])})});
+})();
