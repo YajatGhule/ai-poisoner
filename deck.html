@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SENTINEL: the deck</title>
+<meta name="description" content="SENTINEL final presentation, SIDT G14, RV University Mysuru. Click, press space or swipe to move through it.">
+<meta property="og:title" content="SENTINEL: the deck">
+<meta property="og:image" content="https://yajatghule.github.io/ai-poisoner/img/poster.jpg">
+<link rel="canonical" href="https://yajatghule.github.io/ai-poisoner/deck.html">
+<style>
+:root{--bg:#0c0c0c;--panel:#161616;--ink:#f1ece0;--dim:#a9a396;--faint:#6f6a5f;--gold:#c9a24a;--gold2:#e6c97a;--line:#2a2a2a;--ok:#4caf7d;--bad:#e0604f;--amber:#d9a441;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Segoe UI",Inter,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(900px 600px at 50% 40%,#1b1810 0,#0c0c0c 70%)}
+.stagewrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center;flex:none}
+.slide{position:absolute;inset:0;padding:64px 80px 70px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(70px) scale(.985);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s .7s;
+  background:linear-gradient(180deg,#171612,#101010);border:1px solid #26231a;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.04);overflow:hidden}
+.slide::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 300px at 85% -10%,rgba(201,162,74,.13),transparent 70%);pointer-events:none}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1) .08s,transform .7s cubic-bezier(.2,.7,.2,1) .08s,visibility 0s}
+.slide.past{transform:translateX(-70px) scale(.985)}
+.tag{display:inline-flex;align-self:flex-start;font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,162,74,.4);background:rgba(201,162,74,.08);padding:9px 14px;border-radius:999px;margin-bottom:20px}
+h1{font:700 76px/1.02 Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+h2{font:700 46px/1.12 Georgia,"Times New Roman",serif;margin-bottom:30px;letter-spacing:-.005em}
+h2::after{content:"";display:block;width:64px;height:3px;background:linear-gradient(90deg,var(--gold),transparent);margin-top:16px;border-radius:2px}
+h3{font:700 27px/1.2 Georgia,serif;margin-bottom:8px}
+p,li{font-size:22px;color:var(--dim);line-height:1.45}
+.row{display:grid;gap:22px}.c3{grid-template-columns:repeat(3,1fr)}.c2{grid-template-columns:1fr 1fr}
+.card{background:linear-gradient(180deg,#1d1b15,#15140f);border:1px solid #2f2b1e;border-radius:14px;padding:26px 26px;box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.04)}
+.card b{color:var(--ink);font-size:25px;font-family:Georgia,serif;display:block;margin-bottom:6px}
+.card p{font-size:20px}
+.quote{font-style:italic;color:var(--ink)!important;margin:8px 0 10px}
+.gold{color:var(--gold2)}
+.hl{background:linear-gradient(180deg,#26210f,#1b180c);border:1px solid rgba(201,162,74,.45);border-radius:14px;padding:26px 30px;color:var(--gold2);font:600 30px/1.3 Georgia,serif;box-shadow:0 0 40px rgba(201,162,74,.08)}
+.stat{display:flex;align-items:baseline;gap:22px;background:#0d0d0d;border:1px solid var(--line);border-radius:14px;padding:22px 30px;margin-top:26px}
+.stat strong{font:700 54px Georgia,serif;color:var(--gold2)}
+.stat span{font-size:22px;color:var(--ink)}
+.note{position:absolute;left:80px;right:80px;bottom:26px;font-size:14px;color:var(--faint)}
+.foot{position:absolute;left:80px;right:80px;bottom:10px;display:flex;justify-content:space-between;font:12px ui-monospace,monospace;color:#4f4b41;letter-spacing:.08em}
+.flow{display:flex;align-items:center;gap:14px;margin:10px 0 24px;flex-wrap:nowrap}
+.flow .st{flex:1;background:#1d1b15;border:1px solid #2f2b1e;border-radius:12px;padding:16px 14px;text-align:center;color:var(--ink);font-size:19px;line-height:1.25}
+.flow .st.dark{background:#0d0d0d;border-color:rgba(201,162,74,.5);color:var(--gold2);font-weight:600}
+.flow .ar{color:var(--gold);font-size:28px;flex:none}
+.lane{font:600 15px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.lights{display:flex;gap:16px;flex:none}.lights i{display:block;width:38px;height:38px;border-radius:50%;box-shadow:inset 0 -4px 8px rgba(0,0,0,.4),0 0 22px currentColor}
+.lights div{text-align:center;font-size:14px;color:var(--dim)}
+.good{color:var(--ok)}.bad{color:var(--bad)}
+.ideas{display:grid;grid-template-columns:1.2fr .9fr .8fr;gap:30px;align-items:center}
+.ideas ul{list-style:none;display:grid;gap:12px}
+.ideas li{background:#1a1913;border:1px solid #2c2819;border-radius:10px;padding:14px 18px;color:var(--ink);font-size:20px}
+.ideas li.no{opacity:.55;text-decoration:line-through;text-decoration-color:var(--bad)}
+.ideas li.yes::before{content:"✓  ";color:var(--ok);font-weight:700}.ideas li.no::before{content:"✗  ";color:var(--bad);font-weight:700;text-decoration:none;display:inline-block}
+.three-rules{text-align:center}
+.shots{display:grid;grid-template-columns:1fr 1.15fr .8fr;gap:24px;align-items:start}
+.shot{text-align:center}.shot h3{font-size:24px}
+.shot img{display:block;width:100%;max-height:300px;object-fit:contain;border:1px solid #2c2819;border-radius:10px;background:#000;margin:8px 0}
+.shot p{font-size:18px}
+.res{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.res img{width:100%;border:1px solid #2c2819;border-radius:12px;display:block}
+.nums div{display:flex;gap:22px;align-items:baseline;padding:11px 0;border-bottom:1px solid #222}
+.nums strong{font:700 46px Georgia,serif;color:var(--ok);min-width:150px}.nums strong.r{color:var(--bad)}
+.nums span{font-size:22px;color:var(--ink)}
+.three-col .card h3{margin-bottom:12px}
+.three-col .card li{list-style:none;font-size:19px;padding:4px 0}
+.three-col .card{border-top:3px solid var(--line);padding-top:24px}
+.three-col .card.g{border-top-color:var(--ok)}.three-col .card.n{border-top-color:var(--bad)}.three-col .card.x{border-top-color:var(--gold)}
+.three-col .card li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.5;margin-right:12px;vertical-align:middle}
+.card.g h3{color:var(--ok)}.card.n h3{color:var(--bad)}.card.x h3{color:var(--gold2)}
+.cover{justify-content:center;align-items:flex-start;gap:22px}
+.cover .sub{font-size:28px;color:var(--ink);max-width:860px;line-height:1.3}
+.cover .meta{font-size:18px;color:var(--dim);margin-top:10px;line-height:1.7}
+.cover .shield{position:absolute;right:90px;top:50%;margin-top:-170px;width:300px;opacity:.9}
+.end{align-items:center;justify-content:center;text-align:center;gap:18px}
+.end h1{font-size:84px}
+.end .links{display:flex;gap:14px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.end a,.btn{font:600 17px/1 -apple-system,Segoe UI,sans-serif;color:#1a1405;background:linear-gradient(180deg,#e6c97a,#c9a24a);padding:14px 22px;border-radius:12px;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.4)}
+.end a.o{background:#1d1b15;color:var(--ink);border:1px solid #3a3526;box-shadow:none}
+/* builds */
+.b{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*110ms)}
+.b.in{opacity:1;transform:none}
+.nobuild .b{opacity:1;transform:none;transition:none}
+/* chrome */
+.bar{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transform-origin:0 50%;transform:scaleX(0);transition:transform .5s cubic-bezier(.2,.7,.2,1);z-index:5}
+.hud{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:12px 18px calc(12px + env(safe-area-inset-bottom));z-index:5;font:13px ui-monospace,Menlo,monospace;color:var(--faint);pointer-events:none}
+.hud>*{pointer-events:auto}
+.hud a,.hud button{color:var(--dim);background:rgba(255,255,255,.04);border:1px solid #2a2a2a;border-radius:9px;padding:8px 12px;font:inherit;text-decoration:none;cursor:pointer}
+.hud a:hover,.hud button:hover{color:var(--gold2);border-color:rgba(201,162,74,.5)}
+.hud .grp{display:flex;gap:8px;align-items:center}
+.dots{display:flex;gap:7px}.dots i{width:7px;height:7px;border-radius:50%;background:#3a372c;cursor:pointer;transition:all .3s}.dots i.on{background:var(--gold);width:22px;border-radius:4px}
+.hint{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);background:rgba(20,18,12,.92);border:1px solid rgba(201,162,74,.4);color:var(--gold2);padding:10px 16px;border-radius:999px;font:13px ui-monospace,monospace;z-index:6;animation:hint 6s 1s both;pointer-events:none;white-space:nowrap}
+@keyframes hint{0%{opacity:0;transform:translate(-50%,10px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+@page{size:1280px 720px;margin:0}
+@media print{html,body{overflow:visible;height:auto;background:#0c0c0c;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .stagewrap{position:static;display:block}#stage{transform:none!important;margin:0!important;height:auto}
+ .slide{position:relative;width:1280px;height:720px;opacity:1!important;visibility:visible!important;transform:none!important;page-break-after:always;break-after:page;border:0;border-radius:0;box-shadow:none;transition:none}
+ .b{opacity:1!important;transform:none!important;transition:none}.hud,.bar,.hint{display:none}}
+@media(max-width:700px){.dots{display:none}.hud .k{display:none}}
+@media(prefers-reduced-motion:reduce){.slide,.b{transition:opacity .2s!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="stagewrap"><div id="stage">
+
+<!-- 1 title -->
+<section class="slide cover" data-title="SENTINEL">
+  <span class="tag b" style="--d:0">Structured Innovation with Design Thinking · CS1929</span>
+  <h1 class="b" style="--d:1">SENTINEL</h1>
+  <p class="sub b" style="--d:2">On-device detection and data poisoning for AI images, voices and music</p>
+  <div class="meta b" style="--d:3">Yajat Vinay Ghule · Group G14 · B.Tech (CSE), I Semester, AY 2026-27<br>Faculty incharge: Dr. Rakesh M, Assistant Professor<br>School of Engineering, RV University, Mysuru · 2 Dec 2026</div>
+  <svg class="shield b" style="--d:2" viewBox="0 0 100 120" fill="none"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c97a"/><stop offset="1" stop-color="#8a6d28"/></linearGradient></defs><path d="M50 4 92 20v36c0 30-19 50-42 60C27 106 8 86 8 56V20z" fill="#14120b" stroke="url(#g)" stroke-width="3"/><path d="M50 18 80 29v27c0 21-13 36-30 44-17-8-30-23-30-44V29z" fill="rgba(201,162,74,.08)" stroke="url(#g)" stroke-width="1.5"/><circle cx="50" cy="52" r="15" stroke="url(#g)" stroke-width="3"/><circle cx="50" cy="52" r="5" fill="url(#g)"/></svg>
+</section>
+
+<!-- 2 problem -->
+<section class="slide" data-title="The problem">
+  <span class="tag">1 · The problem</span>
+  <h2>Can you still tell what is real?</h2>
+  <div class="row c3">
+    <div class="card b" style="--d:0"><b>Fake photos</b><p>of things that never happened</p></div>
+    <div class="card b" style="--d:1"><b>Cloned voices</b><p>that sound like people you know</p></div>
+    <div class="card b" style="--d:2"><b>AI songs</b><p>with no real singer</p></div>
+  </div>
+  <div class="stat b" data-step="2"><strong>12M+</strong><span>photos Getty Images says were copied to train an AI image model</span></div>
+  <p class="note">Getty Images v Stability AI, UK High Court ruling, November 2025</p>
+</section>
+
+<!-- 3 empathise -->
+<section class="slide" data-title="Empathise">
+  <span class="tag">2 · Empathise</span>
+  <h2>Two people, two worries</h2>
+  <div class="row c2">
+    <div class="card b" style="--d:0"><h3>The artist</h3><p class="quote">“My style, copied in seconds”</p><p>Needs: protect a picture before posting it</p></div>
+    <div class="card b" style="--d:1" data-step="2"><h3>The everyday viewer</h3><p class="quote">“Is this picture, voice or song real?”</p><p>Needs: a quick check that stays private</p></div>
+  </div>
+  <p class="note">From my own social media use and public cases (Glaze, Nightshade, Getty). No formal survey was run.</p>
+</section>
+
+<!-- 4 define -->
+<section class="slide" data-title="Define">
+  <span class="tag">3 · Define</span>
+  <div class="hl b" style="--d:0;margin-bottom:26px">How can anyone spot AI content, and protect their own work, without uploading anything?</div>
+  <div class="row c3">
+    <div class="card b" style="--d:0" data-step="2"><b>Private</b><p>nothing leaves the device</p></div>
+    <div class="card b" style="--d:1"><b>Honest</b><p>allowed to say “Unsure”</p></div>
+    <div class="card b" style="--d:2"><b>Simple</b><p>runs on a normal laptop or phone</p></div>
+  </div>
+  <div class="card b" style="--d:0;margin-top:22px;border-color:rgba(201,162,74,.5)" data-step="3"><p style="color:var(--ink);text-align:center"><b style="display:inline;font-size:22px">The gap:</b> each of the 25 research papers I read covers only pictures, only voices or only music. None does all three, privately.</p></div>
+  <p class="note">The 25 papers (2021-2026, with DOIs) are listed in the project report.</p>
+</section>
+
+<!-- 5 ideate -->
+<section class="slide" data-title="Ideate">
+  <span class="tag">4 · Ideate</span>
+  <h2>Many ideas, filtered by three rules</h2>
+  <div class="ideas">
+    <ul>
+      <li class="yes b" style="--d:0">Read the hidden AI label in a file</li>
+      <li class="yes b" style="--d:1">Run the AI checker on the device</li>
+      <li class="yes b" style="--d:2">Protect artists’ pictures</li>
+      <li class="no b" style="--d:3" data-step="2">Send files to the cloud</li>
+      <li class="no b" style="--d:4">Watermark reader</li>
+    </ul>
+    <div class="card three-rules b" data-step="3"><b>3 rules</b><p>Private<br>Honest<br>Simple</p></div>
+    <div class="hl b" style="--d:1;text-align:center;font-size:34px">SENTINEL</div>
+  </div>
+  <p class="note b" data-step="3" style="--d:2"><span class="bad">✗</span> Cloud dropped: it breaks privacy</p>
+</section>
+
+<!-- 6 how it works -->
+<section class="slide" data-title="How it works">
+  <span class="tag">5 · How SENTINEL works</span>
+  <div class="lane b">Check a file</div>
+  <div class="flow b" style="--d:1">
+    <div class="st">Picture, voice or song</div><span class="ar">→</span>
+    <div class="st">Has a hidden AI label?</div><span class="ar">→</span>
+    <div class="st">Small AI model on your device</div><span class="ar">→</span>
+    <div class="lights"><div><i style="background:#c0392b;color:#c0392b"></i>AI</div><div><i style="background:#d9a441;color:#d9a441"></i>Unsure</div><div><i style="background:#3aa56c;color:#3aa56c"></i>Human</div></div>
+  </div>
+  <div class="lane b" data-step="2">Protect a picture</div>
+  <div class="flow b" data-step="2" style="--d:1">
+    <div class="st">Artist’s picture</div><span class="ar">→</span>
+    <div class="st">Add a tiny hidden change</div><span class="ar">→</span>
+    <div class="st">Looks the same to people</div><span class="ar">→</span>
+    <div class="st dark">AI reads it wrongly</div>
+  </div>
+  <div class="card b" data-step="3" style="text-align:center;border-color:rgba(201,162,74,.5)"><p style="color:var(--ink);font-weight:600">Everything happens on your own phone or laptop. Nothing is uploaded.</p></div>
+  <p class="note">Protection works like Nightshade (Shan et al., IEEE S&amp;P 2024): a change people barely see, aimed at the AI.</p>
+</section>
+
+<!-- 7 prototype -->
+<section class="slide" data-title="Prototype">
+  <span class="tag">6 · Prototype</span>
+  <h2>What I built: one tool, three places</h2>
+  <div class="shots">
+    <div class="shot b" style="--d:0"><h3>Desktop app</h3><img src="img/deck/desktop.jpg" alt="Desktop app showing a verdict" loading="lazy"><p>Check any file, protect a picture</p></div>
+    <div class="shot b" style="--d:1" data-step="2"><h3>Chrome extension</h3><img src="img/deck/extension.jpg" alt="Extension badges on a photo feed" loading="lazy"><p>A badge on every picture online</p></div>
+    <div class="shot b" style="--d:2" data-step="3"><h3>Android app</h3><img src="img/deck/android.jpg" alt="Android app overlay" loading="lazy"><p>Checks pictures in other apps</p></div>
+  </div>
+  <p class="note">Real screenshots. Works offline. Code: github.com/YajatGhule/ai-poisoner</p>
+</section>
+
+<!-- 8 test -->
+<section class="slide" data-title="Test">
+  <span class="tag">7 · Test</span>
+  <h2>What worked, and what did not</h2>
+  <div class="row c3 three-col">
+    <div class="card g b" style="--d:0"><h3>What worked</h3><ul><li>Flags most AI pictures and songs</li><li>Finds where a fake voice was hidden</li><li>Runs fully on the device</li></ul></div>
+    <div class="card n b" style="--d:1" data-step="2"><h3>Where it struggles</h3><ul><li>Once called a real photo AI</li><li>Weak on brand-new AI voices</li><li>Says “Unsure” instead of guessing</li></ul></div>
+    <div class="card x b" style="--d:2" data-step="3"><h3>Protection</h3><ul><li>Hidden change confuses AI</li><li>Beats random noise</li><li>Looks the same to people</li></ul></div>
+  </div>
+  <div class="hl b" data-step="4" style="margin-top:28px;text-align:center;font-size:25px">Every file and verdict is in the <a href="test-log.html" style="color:inherit">test log</a>, not just the best ones</div>
+  <p class="note">New AI voices are harder to catch, as Li et al. (ACM TOIT 2025) also found.</p>
+</section>
+
+<!-- 9 conclusion -->
+<section class="slide" data-title="Conclusion">
+  <span class="tag">8 · Conclusion</span>
+  <h2>A warning light, not a judge</h2>
+  <div class="row c3 three-col">
+    <div class="card g b" style="--d:0"><h3>Good</h3><ul><li>Private: nothing uploaded</li><li>Pictures, voices and songs</li><li>Protects on a normal laptop</li></ul></div>
+    <div class="card n b" style="--d:1" data-step="2"><h3>Not yet</h3><ul><li>Sometimes flags a real photo</li><li>Weak on new AI voices</li><li>Protection not yet proven</li></ul></div>
+    <div class="card x b" style="--d:2" data-step="3"><h3>Next</h3><ul><li>Test on a real generator</li><li>A stronger picture model</li><li>Learn more AI voices</li></ul></div>
+  </div>
+  <div class="hl b" data-step="4" style="margin-top:28px;text-align:center;font-size:27px">A SENTINEL result is a warning sign, never proof on its own</div>
+  <p class="note">Full method, results and all 25 references are in the project report.</p>
+</section>
+
+<!-- 10 end -->
+<section class="slide end" data-title="Thank you">
+  <h1 class="b" style="--d:0">Thank you</h1>
+  <p class="sub b" style="--d:1;font-size:28px;color:var(--ink)">Questions are welcome</p>
+  <p class="b" style="--d:2;font-size:18px">Yajat Vinay Ghule · Group G14 · github.com/YajatGhule/ai-poisoner</p>
+  <div class="links b" style="--d:3"><a href="./">Project site</a><a class="o" href="files/SENTINEL_Final_Presentation_G14.pdf">PDF</a><a class="o" href="files/SENTINEL_Final_Presentation_G14.pptx" download>PowerPoint</a></div>
+</section>
+
+</div></div>
+
+<div class="hint" id="hint">Click, press space, or swipe to move. F for fullscreen.</div>
+<div class="hud">
+  <div class="grp"><a href="./">← Site</a></div>
+  <div class="dots" id="dots"></div>
+  <div class="grp"><span id="count">1 / 10</span><button id="fs" class="k" title="Fullscreen (F)">Fullscreen</button></div>
+</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage'),slides=[].slice.call(stage.querySelectorAll('.slide')),n=slides.length;
+  var bar=document.getElementById('bar'),count=document.getElementById('count'),dotsEl=document.getElementById('dots');
+  var cur=0,step=0,maxStep=[];
+  /* steps: a slide's builds appear in groups. The first group shows on arrival, data-step=2.. wait for a click */
+  slides.forEach(function(s,i){
+    var m=1;[].forEach.call(s.querySelectorAll('.b'),function(b){var st=+b.getAttribute('data-step');if(st>m)m=st});
+    /* every .b without data-step belongs to the group before it */
+    var g=1;[].forEach.call(s.querySelectorAll('.b'),function(b){var st=+b.getAttribute('data-step');if(st)g=st;b._g=g});
+    maxStep[i]=m;
+    var d=document.createElement('i');d.onclick=function(e){e.stopPropagation();go(i)};dotsEl.appendChild(d);
+  });
+  var dots=dotsEl.children;
+  function fit(){var k=Math.min(innerWidth/1280,(innerHeight-52)/720);stage.style.transform='scale('+k+')';stage.style.marginTop='-'+(46*(1-k))+'px'}
+  addEventListener('resize',fit);fit();
+  function show(i,st){
+    slides.forEach(function(s,j){s.classList.toggle('on',j===i);s.classList.toggle('past',j<i)});
+    [].forEach.call(slides[i].querySelectorAll('.b'),function(b){b.classList.toggle('in',b._g<=st)});
+    cur=i;step=st;
+    bar.style.transform='scaleX('+((i+(st/maxStep[i]))/(n))+')';
+    count.textContent=(i+1)+' / '+n;
+    [].forEach.call(dots,function(d,j){d.classList.toggle('on',j===i)});
+    document.title=slides[i].getAttribute('data-title')+' · SENTINEL deck';
+    try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+  }
+  function go(i){i=Math.max(0,Math.min(n-1,i));show(i,1)}
+  function next(){if(step<maxStep[cur])show(cur,step+1);else if(cur<n-1)show(cur+1,1)}
+  function prev(){if(step>1)show(cur,step-1);else if(cur>0)show(cur-1,maxStep[cur-1])}
+  addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'||k==='ArrowDown'){e.preventDefault();next()}
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'||k==='ArrowUp'){e.preventDefault();prev()}
+    else if(k==='Home')go(0);else if(k==='End')go(n-1);
+    else if(k==='f'||k==='F')fs();
+  });
+  /* click anywhere (except links/buttons): right 70% next, left 30% back */
+  document.addEventListener('click',function(e){
+    if(e.target.closest('a,button,.hud'))return;
+    if(e.clientX<innerWidth*.22)prev();else next();
+  });
+  var tx=null,ty=0;
+  addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+  addEventListener('touchend',function(e){
+    if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){e.preventDefault&&0;dx<0?next():prev();sw=Date.now()}
+  },{passive:true});
+  var sw=0;document.addEventListener('click',function(e){if(Date.now()-sw<400){e.stopImmediatePropagation()}},true);
+  function fs(){var d=document.documentElement;try{document.fullscreenElement?document.exitFullscreen():d.requestFullscreen&&d.requestFullscreen()}catch(e){}}
+  document.getElementById('fs').onclick=function(e){e.stopPropagation();fs()};
+  var h=parseInt((location.hash||'').slice(1),10);
+  show(h>=1&&h<=n?h-1:0,1);
+  if(h>=1&&h<=n)show(h-1,maxStep[h-1]);
+})();
+</script>
+</body>
+</html>
