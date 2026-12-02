@@ -73,3 +73,13 @@
   function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
 })();
+
+(function(){
+  if(matchMedia('(pointer: coarse)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var g=document.createElement('div');g.className='cursor';g.setAttribute('aria-hidden','true');document.body.appendChild(g);
+  var tx=innerWidth/2,ty=innerHeight/3,x=tx,y=ty,run=false;
+  function loop(){x+=(tx-x)*.16;y+=(ty-y)*.16;g.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+    if(Math.abs(tx-x)>.3||Math.abs(ty-y)>.3)requestAnimationFrame(loop);else run=false}
+  addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;g.classList.add('on');if(!run){run=true;requestAnimationFrame(loop)}},{passive:true});
+  document.addEventListener('pointerleave',function(){g.classList.remove('on')});
+})();

@@ -316,3 +316,9 @@ html{scrollbar-color:#3a3a3a #0f0f0f;scrollbar-width:thin}
 .doc.rep img{object-fit:cover;object-position:top}
 .doc p{flex:1;margin-bottom:14px}
 .doc .dl{display:flex;flex-wrap:wrap;margin-top:auto}
+
+/* cursor glow */
+.cursor{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:59;opacity:0;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(201,162,74,.24) 0,rgba(201,162,74,.09) 40%,transparent 68%);transition:opacity .4s;will-change:transform}
+.cursor.on{opacity:1}
+@media(pointer:coarse),(prefers-reduced-motion:reduce){.cursor{display:none}}
