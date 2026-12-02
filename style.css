@@ -122,3 +122,94 @@ footer a{color:var(--dim)}
 
 figure.cmp{margin-top:34px;max-width:640px}
 figure.cmp img{width:100%;display:block;border:1px solid var(--line)}
+
+/* ===== Matte skeuomorphic skin =====
+   Surfaces are physical: raised plates, recessed wells, engraved lines, keycaps and screws.
+   Everything is flat colour with soft shadows, so the finish stays matte (no gloss highlights). */
+:root{--plate:#181818;--plate-2:#1d1d1d;--well:#0b0b0b;--hi:rgba(255,255,255,.055);--lo:rgba(0,0,0,.75);--cut:#050505}
+body{background:#0f0f0f}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3,.fails b,.steps b,.out .v,.body p.big{text-shadow:0 1px 0 rgba(0,0,0,.9),0 -1px 0 rgba(255,255,255,.04)}
+
+/* top bar: a raised strip, links are small keys */
+.top{background:var(--plate);border-bottom:1px solid var(--cut);box-shadow:inset 0 1px 0 var(--hi),0 10px 22px -10px #000}
+.top .wrap{align-items:center}
+.top nav{gap:8px}
+.top nav a{padding:6px 12px;border-radius:9px;background:var(--plate-2);border:1px solid var(--cut);
+  box-shadow:inset 0 1px 0 var(--hi),0 2px 3px var(--lo);color:var(--dim)}
+.top nav a:hover{color:var(--gold)}
+.top nav a:active{box-shadow:inset 0 2px 5px var(--lo);transform:translateY(1px)}
+
+/* engraved dividers and labels */
+section{border-top:1px solid var(--cut);box-shadow:inset 0 1px 0 var(--hi)}
+section>.lab{align-self:start;justify-self:start;padding:10px 16px;border-radius:10px;background:var(--well);border:1px solid var(--cut);
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.85),0 1px 0 var(--hi)}
+.meta{border-top:1px solid var(--cut);box-shadow:inset 0 1px 0 var(--hi)}
+.meta div{border-bottom:1px solid var(--cut);box-shadow:0 1px 0 var(--hi)}
+footer{background:var(--plate);border-top:1px solid var(--cut);box-shadow:inset 0 1px 0 var(--hi)}
+
+/* mounted pictures: a matte frame with a drop shadow */
+.poster img,.doc img,figure.tlfig img,figure.cmp img{border:9px solid var(--plate-2);outline:1px solid var(--cut);border-radius:6px;
+  box-shadow:0 14px 28px -10px #000,0 2px 4px var(--lo)}
+.doc img{background:#fff}
+
+/* raised plates */
+.three,.replay,.fails div,.g figure{background:var(--plate);border:1px solid var(--cut);border-radius:14px;
+  box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 rgba(0,0,0,.55),0 14px 28px -10px #000,0 2px 4px var(--lo)}
+.three{overflow:hidden}
+.three div{border-right:1px solid var(--cut);box-shadow:1px 0 0 var(--hi)}
+.three div:last-child{border-right:0;box-shadow:none}
+@media(max-width:760px){.three div{border-right:0;border-bottom:1px solid var(--cut);box-shadow:0 1px 0 var(--hi)}.three div:last-child{border-bottom:0;box-shadow:none}}
+.g figure{overflow:hidden}
+.g figure img{border-bottom:1px solid var(--cut)}
+
+/* the verdict replay: a console with keys, a screen and a slider */
+.replay{padding:26px;gap:22px;
+  background-image:
+    radial-gradient(circle at 12px 12px,#444 0 2.5px,#0a0a0a 3px 4.5px,transparent 5px),
+    radial-gradient(circle at calc(100% - 12px) 12px,#444 0 2.5px,#0a0a0a 3px 4.5px,transparent 5px),
+    radial-gradient(circle at 12px calc(100% - 12px),#444 0 2.5px,#0a0a0a 3px 4.5px,transparent 5px),
+    radial-gradient(circle at calc(100% - 12px) calc(100% - 12px),#444 0 2.5px,#0a0a0a 3px 4.5px,transparent 5px)}
+.replay ul{border-right:0;display:grid;gap:9px;align-content:start}
+.replay li button{border:1px solid var(--cut);border-bottom:1px solid var(--cut);border-radius:10px;background:var(--plate-2);padding:14px 18px 14px 34px;position:relative;
+  box-shadow:inset 0 1px 0 var(--hi),0 3px 5px var(--lo);transition:transform .08s,box-shadow .08s}
+.replay li button::before{content:"";position:absolute;left:14px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#2a2a2a;
+  box-shadow:inset 0 1px 2px #000}
+.replay li button:hover{background:#212121}
+.replay li button.on{background:#141414;box-shadow:inset 0 3px 7px var(--lo),0 1px 0 var(--hi);transform:translateY(2px);color:var(--white)}
+.replay li button.on::before{background:var(--gold);box-shadow:0 0 6px rgba(201,162,74,.55),inset 0 1px 1px rgba(0,0,0,.4)}
+.out{background:var(--well);border:1px solid var(--cut);border-radius:12px;box-shadow:inset 0 3px 9px rgba(0,0,0,.9),0 1px 0 var(--hi)}
+.scale{height:9px;border-radius:5px;opacity:1;box-shadow:inset 0 1px 3px #000,0 1px 0 var(--hi);
+  background:linear-gradient(90deg,#4f7a61 0 40%,#9a7f45 40% 80%,#8f463c 80%)}
+.scale i{top:-8px;width:14px;height:25px;margin-left:-7px;border-radius:4px;background:#2b2b2b;border:1px solid var(--cut);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 5px var(--lo)}
+.scale i::after{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:2px;margin-left:-1px;background:var(--gold);border-radius:1px}
+@media(max-width:760px){.replay{padding:20px}.replay ul{border-bottom:0}}
+
+/* the results table: a recessed ledger with slot gauges */
+.tw{background:var(--well);border:1px solid var(--cut);border-radius:12px;padding:6px 20px 10px;margin-top:24px;box-shadow:inset 0 3px 9px rgba(0,0,0,.9),0 1px 0 var(--hi)}
+table{margin-top:10px}
+th,td{border-bottom:1px solid #1c1c1c}
+tr:last-child td{border-bottom:0}
+.bar{min-width:170px}
+.bar i{height:9px;border-radius:5px;background:var(--gold-d);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 0 rgba(0,0,0,.8)}
+
+/* where it fails: separate raised cards */
+.fails div{padding:20px 24px;margin-bottom:12px;border-top:1px solid var(--cut)}
+.fails div:last-child{border-bottom:1px solid var(--cut);margin-bottom:0}
+
+/* steps: numbered medallions */
+.steps li{padding:18px 0 18px 66px;border-top:1px solid var(--cut);box-shadow:inset 0 1px 0 var(--hi)}
+.steps li:last-child{border-bottom:1px solid var(--cut)}
+.steps li::before{left:0;top:16px;width:42px;height:42px;border-radius:50%;background:var(--plate-2);border:1px solid var(--cut);
+  box-shadow:inset 0 1px 0 var(--hi),0 3px 6px var(--lo);font:400 20px/40px 'Iowan Old Style','Palatino Linotype',Palatino,serif;text-align:center;text-shadow:0 1px 0 #000}
+
+/* links that act as buttons are matte keys */
+.doc .dl a,.deckwrap .dl a,.cap a{display:inline-block;padding:7px 14px;border-radius:9px;background:var(--plate-2);border:1px solid var(--cut);
+  box-shadow:inset 0 1px 0 var(--hi),0 3px 5px var(--lo);text-decoration:none;font-size:14.5px}
+.doc .dl a:hover,.deckwrap .dl a:hover,.cap a:hover{color:var(--gold)}
+.doc .dl a:active,.deckwrap .dl a:active,.cap a:active{box-shadow:inset 0 2px 5px var(--lo);transform:translateY(1px)}
+.doc .dl,.deckwrap .dl{gap:12px}
+.viewer{border-radius:6px;border:9px solid var(--plate-2)!important;outline:1px solid var(--cut);box-shadow:0 14px 28px -10px #000}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
