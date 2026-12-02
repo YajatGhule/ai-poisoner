@@ -22,7 +22,11 @@
 </div></div>
 
 <div class="wrap intro">
-  <h1>Check if a picture, voice or song is <em>AI&#8209;made</em>, on your own phone.</h1>
+  <div class="lead">
+    <span class="eyebrow">On-device AI detection &amp; protection</span>
+    <h1>Check if a picture, voice or song is <em>AI&#8209;made</em>, on your own phone.</h1>
+    <div class="cta"><a class="key gold" href="#try">See a verdict</a><a class="key" href="#documents">Report, deck &amp; poster</a><a class="key" href="https://github.com/YajatGhule/ai-poisoner">View the code</a></div>
+  </div>
   <div>
     <p>SENTINEL gives a verdict of AI, Unsure or Human for images, voices and music, and nothing is uploaded. A second tool changes your own picture slightly so image AI reads it wrongly. It is a first-semester project at RV University, with the code, report and poster below.</p>
     <dl class="meta">
@@ -166,5 +170,6 @@ function show(i){document.querySelectorAll('#list button').forEach((b,j)=>b.clas
  $('#f').textContent=x.f;$('#v').textContent=label(x);$('#n').textContent=x.m;$('#ptr').style.left=x.s+'%'}
 document.querySelectorAll('#list button').forEach(b=>b.onclick=()=>show(+b.dataset.i));show(0);
 </script>
+<script src="polish.js" defer></script>
 </body>
 </html>
