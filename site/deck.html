@@ -63,6 +63,15 @@ p,li{font-size:22px;color:var(--dim);line-height:1.45}
 .nums span{font-size:22px;color:var(--ink)}
 .three-col .card h3{margin-bottom:12px}
 .three-col .card li{list-style:none;font-size:19px;padding:4px 0}
+.fracs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.frac{display:flex;align-items:center;gap:28px;background:linear-gradient(180deg,#1d1b15,#15140f);border:1px solid #2f2b1e;border-radius:16px;padding:26px 32px;box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.04);position:relative;overflow:hidden}
+.frac::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ok)}
+.frac.no::before{background:var(--bad)}
+.frac strong{font:700 78px/1 Georgia,serif;color:var(--ok);letter-spacing:-.02em;flex:none;min-width:150px}
+.frac.no strong{color:var(--bad)}
+.frac strong i{font-style:normal;color:var(--faint);font-weight:400;margin:0 2px}
+.frac span{font:600 24px/1.25 Georgia,serif;color:var(--ink)}
+.frac small{display:block;font:400 17px/1.4 -apple-system,Segoe UI,sans-serif;color:var(--dim);margin-top:6px}
 .three-col .card{border-top:3px solid var(--line);padding-top:24px}
 .three-col .card.g{border-top-color:var(--ok)}.three-col .card.n{border-top-color:var(--bad)}.three-col .card.x{border-top-color:var(--gold)}
 .three-col .card li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.5;margin-right:12px;vertical-align:middle}
@@ -204,13 +213,13 @@ p,li{font-size:22px;color:var(--dim);line-height:1.45}
 <section class="slide" data-title="Test">
   <span class="tag">7 · Test</span>
   <h2>What worked, and what did not</h2>
-  <div class="row c3 three-col">
-    <div class="card g b" style="--d:0"><h3>What worked</h3><ul><li>Flags most AI pictures and songs</li><li>Finds where a fake voice was hidden</li><li>Runs fully on the device</li></ul></div>
-    <div class="card n b" style="--d:1" data-step="2"><h3>Where it struggles</h3><ul><li>Once called a real photo AI</li><li>Weak on brand-new AI voices</li><li>Says “Unsure” instead of guessing</li></ul></div>
-    <div class="card x b" style="--d:2" data-step="3"><h3>Protection</h3><ul><li>Hidden change confuses AI</li><li>Beats random noise</li><li>Looks the same to people</li></ul></div>
+  <div class="fracs">
+    <div class="frac ok b" style="--d:0"><strong>3<i>/</i>4</strong><span>AI pictures called AI<small>the fourth was “Unsure”</small></span></div>
+    <div class="frac ok b" style="--d:1" data-step="2"><strong>3<i>/</i>3</strong><span>AI songs called AI<small>none called human</small></span></div>
+    <div class="frac ok b" style="--d:0" data-step="3"><strong>1<i>/</i>1</strong><span>hidden fake voice found<small>inside a long real recording</small></span></div>
+    <div class="frac no b" style="--d:1" data-step="4"><strong>1<i>/</i>5</strong><span>real pictures wrongly called AI<small>a warning light, not a judge</small></span></div>
   </div>
-  <div class="hl b" data-step="4" style="margin-top:28px;text-align:center;font-size:25px">Every file and verdict is in the <a href="test-log.html" style="color:inherit">test log</a>, not just the best ones</div>
-  <p class="note">New AI voices are harder to catch, as Li et al. (ACM TOIT 2025) also found.</p>
+  <p class="note">Counts from my own test log: 9 pictures, 5 songs, 3 voices. Small sets: read them as what happened, not as an accuracy score. <a href="test-log.html" style="color:var(--gold)">Full log</a></p>
 </section>
 
 <!-- 9 conclusion -->
