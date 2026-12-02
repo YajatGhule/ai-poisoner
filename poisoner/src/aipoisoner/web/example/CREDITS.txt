@@ -1,0 +1,2 @@
+original.jpg: a photo of the project author's own cat, resized to 960 px wide.
+protected.png, preview.png: made from it by SENTINEL (Standard strength, Cloak method).

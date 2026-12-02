@@ -97,6 +97,18 @@ def test_queue_limit_and_cancel(client, monkeypatch):
         assert j.status_code == 404 or wait(client, i)["status"] in ("cancelled", "done")
 
 
-def test_web_page_is_served(client):
+def test_web_pages_are_served(client):
     r = client.get("/")
+    assert r.status_code == 200 and "SENTINEL" in r.text and "Check a file" in r.text
+    r = client.get("/protect")
     assert r.status_code == 200 and "Protect an" in r.text
+
+
+def test_protect_example(protector):
+    with TestClient(create_app(protector)) as c:
+        info = c.get("/api/example/protect")
+        assert info.status_code == 200 and info.json()["metrics"]["times_random_noise"] > 1
+        for part, mime in (("original", "image/jpeg"), ("protected", "image/png"), ("preview", "image/png")):
+            r = c.get(f"/api/example/{part}")
+            assert r.status_code == 200 and r.headers["content-type"] == mime and len(r.content) > 1000
+        assert c.get("/api/example/other").status_code == 404

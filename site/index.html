@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SENTINEL: checking AI-made media on your own device</title>
+<meta name="description" content="SENTINEL checks pictures, voices and music for AI and helps artists protect their pictures. Everything runs on your own phone or laptop. A first-semester project at RV University.">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:title" content="SENTINEL: checking AI-made media on your own device">
+<meta property="og:description" content="Detectors for AI pictures, voices and music, plus a picture protector. All on your own phone or laptop.">
+<meta property="og:image" content="https://yajatghule.github.io/ai-poisoner/img/poster.jpg">
+<meta property="og:url" content="https://yajatghule.github.io/ai-poisoner/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://yajatghule.github.io/ai-poisoner/">
+<link rel="preload" as="image" href="img/poster.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230b0b0b'/><path d='M50 14 82 28v22c0 18-13 30-32 36C31 80 18 68 18 50V28z' fill='none' stroke='%23c9a24a' stroke-width='6'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<div class="top"><div class="wrap">
+  <b>SENTINEL</b>
+  <nav><a href="#about">About</a><a href="#try">Verdicts</a><a href="#shield">Shield</a><a href="#limits">Limits</a><a href="#process">Process</a><a href="#documents">Report, deck, poster</a><a href="deck.html">Slides</a><a href="https://github.com/YajatGhule/ai-poisoner">Code</a></nav>
+</div></div>
+
+<div class="wrap intro">
+  <div class="lead">
+    <span class="eyebrow">On-device AI detection &amp; protection</span>
+    <h1>Check if a picture, voice or song is <em>AI&#8209;made</em>, on your own phone.</h1>
+    <div class="cta"><a class="key gold" href="#try">See a verdict</a><a class="key" href="#documents">Report, deck &amp; poster</a><a class="key" href="https://github.com/YajatGhule/ai-poisoner">View the code</a></div>
+  </div>
+  <div>
+    <p>SENTINEL gives a verdict of AI, Unsure or Human for images, voices and music, and nothing is uploaded. A second tool changes your own picture slightly so image AI reads it wrongly. It is a first-semester project at RV University, with the code, report and poster below.</p>
+    <dl class="meta">
+      <div><dt>Course</dt><dd>Structured Innovation with Design Thinking, CS1929</dd></div>
+      <div><dt>School</dt><dd>RV University, Mysuru Campus</dd></div>
+      <div><dt>Group</dt><dd>G14, I Semester, Section C</dd></div>
+      <div><dt>Faculty</dt><dd>Dr. Rakesh M</dd></div>
+    </dl>
+  </div>
+</div>
+
+<div class="wrap poster">
+  <a href="files/SENTINEL_Poster_G14.pdf"><img src="img/poster.jpg" alt="The SENTINEL project poster, 6 by 3 feet, with twelve design thinking cards"></a>
+  <div class="cap"><span>Our project poster, filled in on the course template.</span><a href="files/SENTINEL_Poster_G14.pdf">Open the poster (PDF)</a></div>
+</div>
+
+<div class="wrap">
+<section id="about">
+  <div class="lab">01<span>The problem</span></div>
+  <div class="body">
+    <p class="big">Pictures, voices and songs made by AI now sit next to real ones, and most people cannot tell the difference.</p>
+    <p>Artists also see their style copied with no credit. The tools that check this usually need you to upload your screen or your artwork to someone else's server, and most only handle one kind of media.</p>
+    <p>We read 25 papers from 2021 to 2026. Detectors tend to cover one media type, fail on generators they have not seen, and are too heavy for a phone. So we built one app that handles all three and keeps everything local.</p>
+    <div class="three">
+      <div><h3>Images</h3><p>A vision transformer scores a 224 by 224 view. Tags in the file (C2PA, IPTC) are read first, so a file that says it is AI is labelled AI with no guessing.</p><small>8-bit ONNX, 87 MB</small></div>
+      <div><h3>Voices</h3><p>Finds the AI stretch inside a longer recording, with timestamps and an offline transcript beside it.</p><small>wav2vec2 + logistic regression, 122 MB</small></div>
+      <div><h3>Music</h3><p>Scores 5 second windows of a song and calls it AI at 0.80 or higher. Weak evidence gets Unsure.</p><small>SONICS SpecTTTra, 35 MB</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="try">
+  <div class="lab">02<span>Verdicts</span></div>
+  <div class="body">
+    <h2>What a verdict looks like</h2>
+    <p>These are replays of real scores from our tests. The app produces them on the device, and a verdict is a warning sign, never proof.</p>
+    <div class="replay">
+      <ul id="list"></ul>
+      <div class="out">
+        <div class="f" id="f">Pick a file</div>
+        <div class="v" id="v"></div>
+        <div class="scale"><i id="ptr"></i></div>
+        <div class="ticks"><span>Human below 40%</span><span>Unsure</span><span>AI at 80%</span></div>
+        <p id="n"></p>
+      </div>
+    </div>
+    <figure class="tlfig"><img src="img/timeline.jpg" alt="Voice timeline: AI score over a 2 minute speech, with the AI stretch between 0:58 and 1:24" loading="lazy">
+      <figcaption>A 1 minute 58 second speech with an AI voice spliced in at 0:57 to 1:23. The app marks 0:58 to 1:24. This screenshot is from the desktop app.</figcaption></figure>
+  </div>
+</section>
+
+<section id="shield">
+  <div class="lab">03<span>The shield</span></div>
+  <div class="body">
+    <h2>Protecting a picture from image AI</h2>
+    <p>The poisoner adds a change of at most 4 to 16 out of 255 per pixel. It is searched so that the part of Stable Diffusion that reads pictures, the encoder, sees something quite different. It runs on a laptop CPU with no GPU.</p>
+    <p>Measured on the real Stable Diffusion encoder, as the mean of six photographs of about 960 by 640 pixels. The bar shows how many times further the picture moves than random noise of the same size would move it.</p>
+    <div class="tw"><table id="tbl">
+      <tr><th>Setting</th><th>Max change</th><th>Time</th><th>PSNR / SSIM</th><th>Versus noise</th></tr>
+      <tr><td>Light, Cloak</td><td>4 / 255</td><td>39 s</td><td>40.9 dB / 0.994</td><td><div class="bar"><i style="width:98.6%"></i><span>6.9x</span></div></td></tr>
+      <tr><td>Standard, Cloak</td><td>8 / 255</td><td>97 s</td><td>35.0 dB / 0.978</td><td><div class="bar"><i style="width:61.4%"></i><span>4.3x</span></div></td></tr>
+      <tr><td>Strong, Cloak</td><td>16 / 255</td><td>132 s</td><td>29.2 dB / 0.939</td><td><div class="bar"><i style="width:45.7%"></i><span>3.2x</span></div></td></tr>
+      <tr><td>Standard, Scramble</td><td>8 / 255</td><td>81 s</td><td>35.5 dB / 0.971</td><td><div class="bar"><i style="width:92.9%"></i><span>6.5x</span></div></td></tr>
+    </table></div>
+    <figure class="cmp"><img src="img/protect-compare.jpg" alt="Left: an original test picture and the protected copy, which look the same. Below: what the Stable Diffusion encoder rebuilds from each, where the protected one shows a faint pattern." loading="lazy">
+      <figcaption>The desktop app's compare view on a synthetic test picture at the Light setting (4 / 255, PSNR 42.2 dB). Top row: what people see. Bottom row: what the encoder rebuilds, original on the left and protected on the right.</figcaption></figure>
+    <p class="small">About 95% of the effect found on the small TAESD model carried over to the real encoder, and most of it survived JPEG quality 85 and halving the picture size.</p>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="lab">04<span>Where it fails</span></div>
+  <div class="body">
+    <h2>What did not work</h2>
+    <p>Every test file and its result is in the <a href="test-log.html">test log</a>. The sets are small, so read these as what happened on these files.</p>
+    <div class="fails">
+      <div><b>A real photo called AI</b><p>Of our 5 real test photos, 1 was called AI: a photo of the author's own cat. A photograph of a boat rescue was also called AI on the phone. A verdict must never be used alone to accuse someone.</p></div>
+      <div><b>Voice engines it has not met</b><p>Only 9 of 29 clips from an unseen engine (Meta MMS) were caught. The first voice model also learned a shortcut, the perfect silence in AI speech, so we retrained it.</p></div>
+      <div><b>The shield is modest</b><p>It was measured at the encoder only. No image generator was trained on protected pictures because we had no GPU, so the effect on real style copying is not proven. Cleaning, heavy compression or blurring may weaken it.</p></div>
+      <div><b>Image detection is a hint</b><p>In a small test of 20 AI and 16 real pictures the AUC was 0.87. Across our 9 demo test images, 6 got the right confident answer, 2 were Unsure and 1 was wrong. An AI illustration was labelled Human.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="lab">05<span>Process</span></div>
+  <div class="body">
+    <h2>How we worked through design thinking</h2>
+    <ol class="steps">
+      <li><b>Empathise</b><p>Artists get no credit when a model copies their style, and viewers cannot tell what is real. We did not run a formal survey. We used our own social media use and public cases such as Nightshade, Glaze and the Getty lawsuit.</p></li>
+      <li><b>Define</b><p>How can a viewer see what is machine-made, and a creator push back, without anyone's screen or art going to a cloud server?</p></li>
+      <li><b>Ideate</b><p>Six building blocks went on the table. Cloud inference was dropped for privacy, and a speed-up idea became a cache of earlier verdicts.</p></li>
+      <li><b>Prototype</b><p>A Chrome extension (try it on the <a href="extension-test.html">extension test page</a>), an Android app and a local backend with the poisoner. All free and public on GitHub.</p></li>
+      <li><b>Test</b><p>On an iQOO Z5 phone, an Android 15 emulator and a ThinkPad T490 with no GPU. We reported the failures as well as the passes.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="documents">
+  <div class="lab">06<span>Report, deck, poster</span></div>
+  <div class="body" style="max-width:none">
+    <h2>The full write-up</h2>
+    <div class="docs">
+      <div class="doc rep">
+        <a href="files/SENTINEL_Final_Report_G14.pdf"><img src="img/report-cover.jpg" alt="Cover page of the SENTINEL final report" loading="lazy"></a>
+        <h3>Final report</h3>
+        <p>23 pages: literature survey of 25 papers, problem statements, method, results and conclusion.</p>
+        <div class="dl"><a href="files/SENTINEL_Final_Report_G14.pdf">Read online (PDF)</a><a href="files/SENTINEL_Final_Report_G14.pdf" download>Download</a></div>
+      </div>
+      <div class="doc">
+        <a href="deck.html"><img src="img/deck.jpg" alt="A slide from the SENTINEL final presentation" loading="lazy"></a>
+        <h3>Final presentation</h3>
+        <p>The 10 slide jury deck: problem, approach, results, honest limits and next steps.</p>
+        <div class="dl"><a href="deck.html">Open the slides</a><a href="files/SENTINEL_Final_Presentation_G14.pdf" download>PDF</a><a href="files/SENTINEL_Final_Presentation_G14.pptx" download>PPTX</a><a href="presentation.html#original">Original version</a></div>
+      </div>
+      <div class="doc">
+        <a href="files/SENTINEL_Poster_G14.pdf"><img src="img/poster.jpg" alt="The SENTINEL poster" loading="lazy"></a>
+        <h3>Project poster</h3>
+        <p>6 by 3 feet, landscape. All twelve design thinking cards, with a QR code to the code.</p>
+        <div class="dl"><a href="files/SENTINEL_Poster_G14.pdf">Open (PDF)</a><a href="files/SENTINEL_Poster_G14.pptx" download>Editable (PPTX)</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer><div class="wrap"><span>SENTINEL. RV University, Mysuru Campus. School of Engineering.</span><span>Group G14. <a href="https://github.com/YajatGhule/ai-poisoner">Source</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const S=[
+ {n:'AI_01.jpg',k:'image',s:99,f:'AI_01.JPG, 960 x 640',m:'A picture from an image generator. Of our 4 AI test images, 3 were called AI and 1 Unsure.'},
+ {n:'real_01.jpg',k:'image',s:36,f:'REAL_01.JPG, 960 x 640',m:'Likely not AI. Of our 5 real test photos, 3 were called Human, 1 Unsure and 1 wrongly AI (our own cat photo). For images this is a hint and not proof.'},
+ {n:'Speech with an AI part',k:'voice',s:16,u:1,f:'SPEECH.WAV, 1:58',m:'9 of 58 windows sound AI, at 0:58 to 1:24. The overall verdict is Unsure, and the stretch is found.'},
+ {n:'Suno track',k:'music',s:95,f:'TRACK.MP3',m:'Called AI. All 3 of our AI test songs (2 Suno, 1 Udio) were called AI.'},
+ {n:'Public-domain track',k:'music',s:58,f:'PD_TRACK.MP3',m:'Unsure. The evidence is weak, so it says Unsure instead of guessing. Of our 2 real test songs, 1 was called Human and 1 Unsure.'}];
+S.forEach((x,i)=>{const li=document.createElement('li'),b=document.createElement('button'),sp=document.createElement('span');
+ b.type='button';b.dataset.i=i;b.append(x.n);sp.textContent=x.k;b.append(sp);li.append(b);$('#list').append(li)});
+function label(x){return x.u?'Parts sound AI':x.s>=80?'Likely AI-generated':x.s>=40?'Unsure':'Likely not AI'}
+function show(i){document.querySelectorAll('#list button').forEach((b,j)=>b.classList.toggle('on',i===j));const x=S[i];
+ $('#f').textContent=x.f;$('#v').textContent=label(x);$('#n').textContent=x.m;$('#ptr').style.left=x.s+'%'}
+document.querySelectorAll('#list button').forEach(b=>b.onclick=()=>show(+b.dataset.i));show(0);
+</script>
+<script src="polish.js" defer></script>
+</body>
+</html>

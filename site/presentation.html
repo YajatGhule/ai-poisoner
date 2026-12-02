@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Final presentation | SENTINEL</title>
+<meta name="description" content="The SENTINEL final presentation, 10 slides with transitions. Click through it here or download it.">
+<link rel="stylesheet" href="style.css">
+<style>
+.deckwrap{max-width:1120px;margin:0 auto;padding:36px 28px 70px}
+.deckwrap h1{font-size:clamp(30px,4vw,46px);margin-bottom:10px}
+.deckwrap p{color:var(--dim);max-width:640px;margin-bottom:18px}
+.viewer{width:100%;aspect-ratio:16/9;min-height:300px;border:1px solid var(--line);border-radius:12px;background:#0c0c0c;display:block}
+.dl{display:flex;gap:22px;flex-wrap:wrap;margin:16px 0 0;font-size:15px}
+.tabs{display:flex;gap:8px;margin:0 0 12px}.tab{font:inherit;font-size:14px;color:var(--dim);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer}.tab.on{color:#1a1405;background:linear-gradient(180deg,#e6c97a,#c9a24a);border-color:transparent;font-weight:600}
+</style></head>
+<body>
+<div class="top"><div class="wrap"><b>SENTINEL</b><nav><a href="index.html">Back to the project</a><a href="index.html#documents">Report, deck, poster</a></nav></div></div>
+<main class="deckwrap">
+  <h1>Final presentation</h1>
+  <p>The 10 slide jury deck. Click inside it, press space or the arrow keys, or swipe to move through the slides.</p>
+  <div class="tabs" role="tablist"><button class="tab on" data-src="deck.html">New deck</button><button class="tab" data-src="deck.html?deck=original">Original deck</button></div>
+  <iframe id="dv" class="viewer" src="deck.html" title="Final presentation, 10 slides" allow="fullscreen" loading="lazy"></iframe>
+  <div class="dl">
+    <a href="deck.html">Open it full screen</a>
+    <a href="files/SENTINEL_Final_Presentation_G14.pdf" download>Download the PDF</a>
+    <a href="files/SENTINEL_Final_Presentation_G14.pptx" download>Download the PowerPoint (PPTX)</a>
+  </div>
+  <h2 id="original" style="margin-top:56px;font-size:clamp(22px,3vw,30px)">The original PowerPoint version</h2>
+  <p>The first version of the deck, on the university template with the test figures as percentages. Switch to it with the Original deck tab above the slides.</p>
+  
+  <div class="dl">
+    <a href="files/SENTINEL_Final_Presentation_G14_original.pdf">Open the original PDF in its own tab</a>
+    <a href="files/SENTINEL_Final_Presentation_G14_original.pptx" download>Download the original PowerPoint (PPTX)</a>
+  </div>
+</main>
+<script>(function(){var f=document.getElementById("dv"),t=[].slice.call(document.querySelectorAll(".tab"));function on(b){t.forEach(function(x){x.classList.toggle("on",x===b)});f.src=b.getAttribute("data-src")}t.forEach(function(b){b.onclick=function(){on(b)}});if(location.hash==="#original")on(t[1])})();</script>
+<footer><div class="wrap"><span>SENTINEL. RV University, Mysuru Campus.</span><span><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></span></div></footer>
+</body></html>
